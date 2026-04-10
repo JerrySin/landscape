@@ -1,0 +1,38 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why is the quote I got so much higher than I expected?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Price shock usually comes from underestimating the cost of 'unseen' work: excavation, drainage, and 8-10 inches of engineered gravel base that prevents stones from shifting. We break down every dollar so you know exactly where your investment is going."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will landscaping add enough value to my home to justify the price?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Landscaping typically offers a 100–200% ROI. In competitive real estate markets like Toronto or Ottawa, curb appeal is what makes a buyer choose to step inside your house over another. It's a strategic investment in your equity."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does everyone else's interlock heave after one winter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It shouldn't. Heaving is a symptom of poor drainage or a shallow base. By using clear stone bases and proper geotextile filters, we ensure water moves away from your stones, preventing the winter heave common in Canada."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does a typical landscaping project take to complete?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A standard interlock patio or garden redesign typically takes 3–7 business days. Larger projects like pool surrounds or multi-level decks can take 2–4 weeks depending on weather and material availability."
+      }
+    }
+  ]
+}

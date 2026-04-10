@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Landscape with Style — Icon Mark Only (Standalone)
+  Format: SVG (editable vector source)
+  Version: 1.0 — Concept Draft
+  Usage: Favicon · App icon · Social profile picture · Embossed / embroidered
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Background (remove for transparent version) -->
+  <rect width="64" height="64" fill="#1F3D2C" rx="8"/>
+
+  <!-- Diamond mark — reversed: white on green -->
+  <!-- Outer diamond -->
+  <polygon
+    points="32,4 60,32 32,60 4,32"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="3"
+  />
+  <!-- Inner diamond -->
+  <polygon
+    points="32,14 50,32 32,50 14,32"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="2"
+  />
+  <!-- Amber growing-point node — top -->
+  <circle cx="32" cy="5" r="4.5" fill="#C86733"/>
+
+  <!-- Subtle grid lines (ground reference) -->
+  <line x1="4" y1="32" x2="60" y2="32" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="3,3" opacity="0.3"/>
+  <line x1="32" y1="4" x2="32" y2="60" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="3,3" opacity="0.3"/>
+</svg>

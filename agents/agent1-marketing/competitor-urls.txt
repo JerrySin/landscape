@@ -1,0 +1,171 @@
+# competitor-urls.txt
+# @@marketing appends verified competitor URLs here after each search session.
+# @@dev screenshot tool reads this file to capture full-page screenshots.
+#
+# FORMAT: [market] [url]
+# market = ottawa | toronto
+# One URL per line. Lines starting with # are comments.
+#
+# ⚠️  Only add URLs that loaded successfully (HTTP 200) in your browser session.
+#     Do NOT add guessed or inferred URLs — verified only.
+#
+# EXAMPLE:
+#   ottawa https://greenrootslandscaping.ca
+#   toronto https://curbz.ca
+#
+# ─────────────────────────────────────────────
+# OTTAWA — verified from search sessions
+# ─────────────────────────────────────────────
+
+# search-ottawa-landscaping.md — COMPLETE ✔ (April 8 2026)
+# LOCAL PACK (high priority — screenshot these first)
+ottawa https://www.rivermistlandscape.com
+ottawa http://www.yardsunlimited.com
+ottawa http://www.greenrootslandscaping.ca
+# ORGANIC RESULTS
+ottawa https://www.robertlandscapes.com
+ottawa https://www.greenworkscontracting.ca
+ottawa https://www.kjlandscapedesign.com
+ottawa https://www.hansenottawa.ca
+ottawa https://bennettlawnandlandscape.ca
+ottawa https://abloomlandscape.com
+ottawa https://www.azalealandscape.ca
+ottawa https://mallettelandscaping.ca
+ottawa https://www.lifelonglandscaping.com
+ottawa https://wholenineyards.ca
+ottawa https://artisticlandscapedesigns.com
+ottawa https://www.growgreen.ca
+ottawa https://rubeslandscaping.ca
+
+# search-ottawa-interlock.md — COMPLETE ✔ (April 8 2026)
+# LOCAL PACK
+ottawa http://edenza.ca
+ottawa http://topstoneinterlock.com
+ottawa https://www.interlockrepair.com
+# ORGANIC
+ottawa https://kenstonework.com
+ottawa https://www.hardscapeottawa.com
+ottawa https://www.ottawapavingandinterlock.com
+ottawa https://2queenshomeservices.ca
+ottawa https://empiredeckandinterlock.com
+ottawa https://www.kjlandscapedesign.com
+ottawa https://www.slateinterlock.ca
+ottawa http://www.interlockrepairottawa.ca
+
+# search-ottawa-snow.md — COMPLETE ✔ (April 8 2026)
+# LOCAL PACK
+ottawa http://www.plowsnow.ca
+ottawa http://snowcareworks.ca
+ottawa http://jrlawnandsnow.com
+# ORGANIC
+ottawa https://snowblowingottawa.com
+ottawa https://kodiaksnow.ca
+ottawa https://appaloosasnow.com
+ottawa https://wfsnow.com
+ottawa https://metrosnow.ca
+ottawa https://noelspropertymaintenance.com
+ottawa https://skyhighsnow.com
+ottawa https://extsol.ca
+ottawa https://pelosolandscaping.ca
+ottawa https://impressionsgroupottawa.ca
+ottawa https://precisiongroup.ca
+ottawa https://tremblaycontracting.com
+ottawa https://evosnowandlawn.ca
+
+# search-ottawa-garden.md — COMPLETE ✔ (April 8 2026)
+# LOCAL PACK
+ottawa http://www.greenrootslandscaping.ca
+ottawa https://schmitzandgillies.ca
+ottawa https://wholenineyards.ca
+# ORGANIC
+ottawa https://cmld.ca
+ottawa https://ecoside.ca
+ottawa https://rewildlandscapes.ca
+ottawa https://www.landink.ca
+ottawa https://vslandscape.ca
+ottawa https://www.greenlifelandscaping.ca
+ottawa https://wilsonlandscaping.ca
+ottawa https://www.rosettalandscapes.com
+ottawa https://abloomlandscape.com
+ottawa https://killarneylandscaping.com
+ottawa https://www.greenworkscontracting.ca
+ottawa https://www.robertlandscapes.com
+
+# search-ottawa-decks.md — COMPLETE ✔ (April 8 2026)
+# LOCAL PACK
+ottawa https://deckify.ca
+ottawa http://www.613decks.com
+ottawa http://www.mydeck.ca
+# ORGANIC
+ottawa https://ottawadeckbuilders.ca
+ottawa https://newdecks.ca
+ottawa https://checkthedeck.ca
+ottawa https://jackbuilt.ca
+ottawa https://www.capitaldecks.ca
+
+# ─────────────────────────────────────────────
+# TORONTO — verified from search sessions
+# ─────────────────────────────────────────────
+
+# search-toronto-landscaping.md — COMPLETE ✔ (April 8 2026)
+# LOCAL PACK
+toronto https://www.torontolandscapedesign.com
+toronto https://oakshs.ca
+toronto https://precisionlandscaping.ca
+# ORGANIC
+toronto https://gtalandscaping.com
+toronto https://www.leasidelandscaping.com
+toronto https://curbz.ca
+toronto https://mecontracting.ca
+toronto https://avantilandscaping.ca
+toronto https://www.greenbloom.ca
+toronto https://hofstetterlandscaping.com
+toronto https://actionhomeservices.ca
+toronto https://elmlandscaping.com
+toronto https://vaughanlandscaping.ca
+toronto https://www.landcon.ca
+toronto https://greenapplelandscaping.ca
+
+# search-toronto-interlock.md — COMPLETE ✔ (April 8 2026)
+# LOCAL PACK
+toronto http://www.canadasun.ca
+toronto http://shabatin.ca
+toronto http://mrinterlock.com
+# ORGANIC
+toronto https://www.interlockingtoronto.ca
+toronto https://interlockingcontractor.ca
+toronto https://terrastone.ca
+toronto https://www.pro-loc.ca
+toronto https://rooteddesignbuild.com
+toronto https://royalstone.ca
+toronto https://thelandscapingcompany.ca
+toronto https://sinainterlock.com
+toronto https://me-landscaping.com
+
+# search-toronto-decks.md — COMPLETE ✔ v2 (April 8 2026)
+# KNOWLEDGE PANEL / LOCAL PACK
+toronto https://deckcrew.ca
+# ORGANIC
+toronto https://mecontracting.ca
+toronto https://decksforlife.ca
+toronto https://www.yourdeck.ca
+toronto https://superdeckstoronto.ca
+toronto https://bbdecks.ca
+toronto https://gtadecks.com
+toronto https://hicksdecks.ca
+toronto https://royaldecks.ca
+toronto https://deckstore.ca
+toronto https://torontodecksandfences.ca
+toronto https://decks.ca
+
+# search-toronto-garden.md — COMPLETE ✔ (April 8 2026)
+# LOCAL PACK
+toronto https://mooselandscaping.ca
+# ORGANIC
+toronto http://chloephilip.com
+toronto https://www.greenapple.ca
+toronto https://wildroselandscaping.com
+toronto https://boutiquelandscapes.ca
+toronto https://naturallandscapegroup.com
+toronto https://gelderman.com
+toronto https://jenniferhicksdesign.com

@@ -1,0 +1,50 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "Interlock & Hardscaping",
+  "provider": {
+    "@type": "LocalBusiness",
+    "name": "Landscape with Style"
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Ottawa"
+    },
+    {
+      "@type": "City",
+      "name": "Toronto"
+    }
+  ],
+  "description": "Professional interlock installation for driveways, patios, and walkways. Engineered for Ontario's freeze-thaw cycle with high-performance bedding and positive drainage.",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Landscaping Services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Garden Design & Softscaping",
+          "description": "Native plant design, soil preparation, and lush garden installations."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Composite & Wood Decks",
+          "description": "Custom deck building including Trex and cedar privacy walls."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Artificial Turf Installation",
+          "description": "Premium low-maintenance synthetic grass for residential and pet-friendly areas."
+        }
+      }
+    ]
+  }
+}

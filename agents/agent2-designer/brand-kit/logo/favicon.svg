@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Landscape with Style — Favicon (SVG)
+  Format: SVG (modern browsers support SVG favicons natively)
+  Version: 1.0
+  Place in: /public/favicon.svg  (Next.js)
+  Also generate: favicon.ico (32x32, 16x16) from this file for legacy browsers
+  Usage: Browser tab · Bookmarks · PWA splash
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Forest green rounded square background -->
+  <rect width="32" height="32" fill="#1F3D2C" rx="6"/>
+
+  <!-- Simplified diamond mark (scaled to 32px) -->
+  <!-- Outer diamond -->
+  <polygon
+    points="16,3 29,16 16,29 3,16"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="2"
+  />
+  <!-- Inner diamond -->
+  <polygon
+    points="16,9 23,16 16,23 9,16"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="1.5"
+  />
+  <!-- Amber accent node — top apex -->
+  <circle cx="16" cy="3.5" r="2.5" fill="#C86733"/>
+</svg>

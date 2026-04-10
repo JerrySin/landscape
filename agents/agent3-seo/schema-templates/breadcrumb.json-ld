@@ -1,0 +1,44 @@
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://landscapewithstyle.ca/en"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Ottawa",
+      "item": "https://landscapewithstyle.ca/en/ottawa"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Interlock & Patios",
+      "item": "https://landscapewithstyle.ca/en/ottawa/interlock"
+    }
+  ]
+}
+
+/* 
+  ### Developer & SEO Notes on Breadcrumb Architecture
+  
+  URL Structure adopted: `/{language}/{region}/{service}/`
+  
+  Examples:
+  - English, Ottawa, Interlock: `https://landscapewithstyle.ca/en/ottawa/interlock`
+  - French, Ottawa, Interlock: `https://landscapewithstyle.ca/fr/ottawa/interlock`
+  - English, Toronto, Decks: `https://landscapewithstyle.ca/en/toronto/decks`
+
+  Multi-language Strategy (hreflang):
+  For each page, the `<head>` must include alternate links indicating the language variants.
+  Example for the Ottawa Interlock page:
+  <link rel="alternate" hreflang="en-ca" href="https://landscapewithstyle.ca/en/ottawa/interlock" />
+  <link rel="alternate" hreflang="fr-ca" href="https://landscapewithstyle.ca/fr/ottawa/interlock" />
+  <link rel="alternate" hreflang="x-default" href="https://landscapewithstyle.ca/en/ottawa/interlock" />
+  
+  This location-first architecture ensures that users (and bots) are immediately funneled into the correct geographic context, which is critical for local service businesses.
+*/
