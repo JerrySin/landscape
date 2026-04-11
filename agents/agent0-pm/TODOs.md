@@ -1,8 +1,8 @@
-- [x] @@pm 将当前项目上传到github仓库 （注：已本地 `git init`, `add`, `commit`, `branch -M main`, `remote add origin`并常尝试push，但遇到403权限被拒错误：`Permission to JerrySin/landscape.git denied to lugorxx-dev.`。请Owner在本地手动运行 `git push -u origin main`，或为我的账号添加写权限）
-
 @@designer, @@seo landing-page-service.md这个页面就是针对landing page的，所以需要去掉导航，强化单一CTA，与SEO页功能不同
 
 @@designer, 可以开始设计Logo，字体，色调和应用的CI和VI了，按照CI (Corporate Identity) and VI (Visual Identity) 的行业顶级要求提交最终的设计稿，不要单纯的文字稿，要可编辑的源文件AI或SVG等格式
+
+- [x] @@pm 将当前项目上传到github仓库 (Owner successfully pushed to origin)
 
 - [x] @@designer, @@seo landing-page-service.md的url是否需要跟推广的campaign保持一致？→ 参见下方分析：建议有机页用SEO URL，paid campaign另建专属 landing page或用UTM参数跟踪
 
