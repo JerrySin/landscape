@@ -125,7 +125,7 @@
 | 18:00 | @@pm | ⏳ | End-of-Day 4 Summary |
 
 **Day 4 Deliverables Checklist:**
-- [ ] GitHub repo created; `main` + `develop` branches set up
+- [ ] GitHub repo created; `main` + `develop` branches set up (⚠️ Local init done. 403 on push; waiting on Owner auth)
 - [ ] Next.js 15 project initialized (App Router)
 - [ ] CSS design tokens implemented
 - [ ] All page routes created

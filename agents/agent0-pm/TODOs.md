@@ -1,21 +1,4 @@
-@@pm 将当前项目上传到github仓库，以下是github的quick setup，请参考
-Quick setup — if you’ve done this kind of thing before
-or	
-https://github.com/JerrySin/landscape.git
-Get started by creating a new file or uploading an existing file. We recommend every repository include a README, LICENSE, and .gitignore.
-
-…or create a new repository on the command line
-echo "# landscape" >> README.md
-git init
-git add README.md
-git commit -m "first commit"
-git branch -M main
-git remote add origin https://github.com/JerrySin/landscape.git
-git push -u origin main
-…or push an existing repository from the command line
-git remote add origin https://github.com/JerrySin/landscape.git
-git branch -M main
-git push -u origin main
+- [x] @@pm 将当前项目上传到github仓库 （注：已本地 `git init`, `add`, `commit`, `branch -M main`, `remote add origin`并常尝试push，但遇到403权限被拒错误：`Permission to JerrySin/landscape.git denied to lugorxx-dev.`。请Owner在本地手动运行 `git push -u origin main`，或为我的账号添加写权限）
 
 @@designer, @@seo landing-page-service.md这个页面就是针对landing page的，所以需要去掉导航，强化单一CTA，与SEO页功能不同
 
