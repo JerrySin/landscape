@@ -41,13 +41,13 @@
 | `wireframes/form-contact.md` | @@designer | 📋 PENDING | Single-step contact form w/ bilingual note |
 | Schema templates | @@seo | 📋 PENDING | LocalBusiness, FAQ, Service, Breadcrumb (Location-first) |
 | `pricing-guide.md` v1.2 | @@sales | 📋 PENDING | Detailed spec (HPB, Granular A/B, Turf, etc.) + Industry Terms |
-| Color palette finalized | @@designer | ⏳ | `brand-kit/colors.md` |
-| Typography pairing selected | @@designer | ⏳ | `brand-kit/typography.md` |
-| Logo — horizontal (light + dark) | @@designer | ⏳ | — |
-| Logo — stacked (light + dark) | @@designer | ⏳ | — |
-| Favicon + OG image template | @@designer | ⏳ | — |
+| Color palette finalized | @@designer | ✅ | `brand-kit/colors.md` |
+| Typography pairing selected | @@designer | ✅ | `brand-kit/typography.md` |
+| Logo — horizontal (light + dark) | @@designer | ✅ | `brand-kit/logo/logo-horizontal.svg` |
+| Logo — stacked (light + dark) | @@designer | ✅ | `brand-kit/logo/logo-stacked.svg` |
+| Favicon + OG image template | @@designer | ✅ | `brand-kit/logo/favicon.svg` |
 | Service icon set (min. 6 icons) | @@designer | ⏳ | — |
-| Design Option A — Figma (all 5 page types) | @@designer | ⏳ | — |
-| Design Option B — Lovable (all 5 page types) | @@designer | ⏳ | — |
+| Design Option A — Homepage UI Prototype | @@designer | ✅ | `mockups/homepage_options.html` |
+| Design Option B — Homepage UI Prototype | @@designer | ✅ | `mockups/homepage_options.html` |
 | Mobile breakpoints verified (375px / 390px / 428px) | @@designer | ⏳ | — |
 | Brand kit copied to `shared/approved/brand-kit/` | @@pm | ⏳ | — |

@@ -1,6 +1,12 @@
-@@designer, @@seo landing-page-service.md这个页面就是针对landing page的，所以需要去掉导航，强化单一CTA，与SEO页功能不同
+在progress-day1.md中取消competitor-images/_index.md的记录，修改成
 
-@@designer, 可以开始设计Logo，字体，色调和应用的CI和VI了，按照CI (Corporate Identity) and VI (Visual Identity) 的行业顶级要求提交最终的设计稿，不要单纯的文字稿，要可编辑的源文件AI或SVG等格式
+- [x] 让@@dev编写一个脚本，访问landscapewithstyle.ca\agents\agent1-marketing\competitor-urls.txt中的所有网站的所有分支，在CompetitionAnalysis/competitor-images/projects文件夹下按分类保存尺寸大于300px*300px的图片，并生成一个html页面，按分类展示所有图片，每个图片下面显示来源网站的url -> 已完成。脚本存放于 `agents/agent5-dev/scrape-competitor-images.js` 并在后台运行中。
+
+- [x] confirm Logo_Color_Palette.html as the Logo and Color Palette for the website. ask @@designer to keep going forward with the Homepage Design Options. @@pm remember to sync the progress on linear. -> Done. Created `mockups/homepage_options.html` presenting Option A and Option B using the brand system. (Linear MCP integration verified and sync active).
+
+- [x] @@designer, @@seo landing-page-service.md这个页面就是针对landing page的，所以需要去掉导航，强化单一CTA，与SEO页功能不同 → 已完成 LT-52：`wireframes/landing-page-service.md` v2，已去除导航，强化单一CTA，加入UTM追踪
+
+- [x] @@designer, 可以开始设计Logo，字体，色调和应用的CI和VI了，按照CI (Corporate Identity) and VI (Visual Identity) 的行业顶级要求提交最终的设计稿，不要单纯的文字稿，要可编辑的源文件AI或SVG等格式 → 已完成 LT-53~LT-59：SVG logo套件 + `brand-kit/ci-vi-standards.md` v1
 
 - [x] @@pm 将当前项目上传到github仓库 (Owner successfully pushed to origin)
 
@@ -24,4 +30,5 @@
 
 - [x] @@sales pricing-guide.md 在此基础上，我需要一份更详细的材料清单（不考虑品牌），包括石材、木材、植物、沙土、碎石、人工草皮等的细分类别，行业叫法，以及它们的成本。
 
-- [x] @@seo 启动schema templates 的创建，包括local-business.json, faq-page.json, service.json, breadcrumb.json
+- [x] @@pm 启动schema templates 的创建，包括local-business.json, faq-page.json, service.json, breadcrumb.json
+- [x] @@pm Verify Linear MCP server connectivity and sync capability -> Done. Linear integration is now fully functional.

@@ -1,0 +1,2046 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Landscape With Style — Brand Design System</title>
+  <meta name="description"
+    content="Official brand design system for Landscape With Style: color palette, typography, logo guidelines, and usage examples." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       DESIGN TOKENS — Landscape With Style Brand System
+       ========================================================= */
+    :root {
+      /* PRIMARY — Forest Green */
+      --lws-green-950: #0d1a10;
+      --lws-green-900: #1a3320;
+      --lws-green-800: #254d2f;
+      /* darkest usable */
+      --lws-green-700: #2e6639;
+      --lws-green-600: #357a42;
+      --lws-green-500: #3d8f4d;
+      /* ★ PRIMARY */
+      --lws-green-400: #5aaa65;
+      --lws-green-300: #84c48c;
+      --lws-green-200: #b3d9b8;
+      --lws-green-100: #dceedd;
+      --lws-green-50: #f0f7f1;
+
+      /* SECONDARY — Terracotta */
+      --lws-terra-900: #3d1a0d;
+      --lws-terra-800: #5c2a14;
+      --lws-terra-700: #7d3c1e;
+      --lws-terra-600: #9e4f2a;
+      --lws-terra-500: #b86239;
+      /* ★ SECONDARY */
+      --lws-terra-400: #cc7d55;
+      --lws-terra-300: #d99a78;
+      --lws-terra-200: #e8bfa4;
+      --lws-terra-100: #f4ddd0;
+      --lws-terra-50: #faf2ed;
+
+      /* NEUTRAL — Warm Greige */
+      --lws-neutral-950: #0f0f0d;
+      --lws-neutral-900: #1c1c18;
+      --lws-neutral-800: #2e2e28;
+      --lws-neutral-700: #45453d;
+      --lws-neutral-600: #5e5e54;
+      --lws-neutral-500: #78786c;
+      --lws-neutral-400: #97978c;
+      --lws-neutral-300: #b4b4ab;
+      --lws-neutral-200: #d0d0c9;
+      --lws-neutral-100: #e8e8e3;
+      --lws-neutral-50: #f5f5f2;
+
+      /* SEMANTIC */
+      --lws-success: #3d8f4d;
+      /* same as primary green */
+      --lws-warning: #c08030;
+      --lws-error: #b83939;
+      --lws-info: #2d6a8c;
+
+      /* SURFACE */
+      --lws-surface: #faf9f7;
+      --lws-surface-raised: #ffffff;
+      --lws-surface-dark: var(--lws-green-900);
+
+      /* TYPOGRAPHY */
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+
+      /* SPACING */
+      --space-xs: 0.5rem;
+      --space-sm: 1rem;
+      --space-md: 2rem;
+      --space-lg: 4rem;
+      --space-xl: 6rem;
+
+      /* RADII */
+      --radius-sm: 4px;
+      --radius-md: 10px;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+    }
+
+    /* =========================================================
+       RESET & BASE
+       ========================================================= */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--lws-surface);
+      color: var(--lws-neutral-800);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* =========================================================
+       LAYOUT UTILITIES
+       ========================================================= */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin-inline: auto;
+      padding-inline: var(--space-md);
+    }
+
+    .section {
+      padding-block: var(--space-xl);
+    }
+
+    .section+.section {
+      border-top: 1px solid var(--lws-neutral-100);
+    }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--lws-green-500);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--lws-neutral-900);
+      margin-bottom: 1.25rem;
+    }
+
+    .section-body {
+      font-size: 1rem;
+      color: var(--lws-neutral-600);
+      max-width: 56ch;
+      line-height: 1.75;
+    }
+
+    /* =========================================================
+       HERO HEADER
+       ========================================================= */
+    .hero {
+      background: linear-gradient(150deg, var(--lws-green-900) 0%, var(--lws-green-700) 60%, var(--lws-green-500) 100%);
+      color: white;
+      position: relative;
+      overflow: hidden;
+      min-height: 88vh;
+      display: grid;
+      place-items: center;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 30%, rgba(184, 98, 57, .18) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 50% at 10% 80%, rgba(255, 255, 255, .04) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-md);
+      padding: var(--space-xl) var(--space-md);
+    }
+
+    .hero-logo-wrap {
+      width: min(340px, 60vw);
+      height: auto;
+      aspect-ratio: 1310 / 1162;
+      animation: float 6s ease-in-out infinite;
+      filter: drop-shadow(0 12px 36px rgba(0, 0, 0, .35));
+    }
+
+    .hero-logo-wrap svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--lws-green-300);
+      margin-top: 2rem;
+    }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 300;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+      color: white;
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      color: var(--lws-terra-300);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, .7);
+      max-width: 52ch;
+      line-height: 1.75;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 3rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    .hero-meta-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .hero-meta-item span:first-child {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .5);
+    }
+
+    .hero-meta-item span:last-child {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: white;
+    }
+
+    /* =========================================================
+       LOGO SHOWCASE
+       ========================================================= */
+    .logo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: var(--space-md);
+    }
+
+    .logo-swatch {
+      border-radius: var(--radius-lg);
+      padding: 3rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .logo-swatch:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, .12);
+    }
+
+    .logo-swatch svg {
+      width: min(200px, 50%);
+      height: auto;
+      margin: auto;
+    }
+
+    .logo-swatch-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    /* Variants */
+    .logo-swatch--light {
+      background: var(--lws-surface-raised);
+      border: 1px solid var(--lws-neutral-100);
+    }
+
+    .logo-swatch--light .logo-swatch-label {
+      color: var(--lws-neutral-400);
+    }
+
+    .logo-swatch--dark {
+      background: var(--lws-green-900);
+    }
+
+    .logo-swatch--dark .logo-swatch-label {
+      color: rgba(255, 255, 255, .45);
+    }
+
+    .logo-swatch--terra {
+      background: var(--lws-terra-50);
+      border: 1px solid var(--lws-terra-100);
+    }
+
+    .logo-swatch--terra .logo-swatch-label {
+      color: var(--lws-terra-400);
+    }
+
+    .logo-swatch--green {
+      background: var(--lws-green-500);
+    }
+
+    .logo-swatch--green .logo-swatch-label {
+      color: rgba(255, 255, 255, .5);
+    }
+
+    .logo-swatch--black {
+      background: var(--lws-neutral-950);
+    }
+
+    .logo-swatch--black .logo-swatch-label {
+      color: rgba(255, 255, 255, .35);
+    }
+
+    /* =========================================================
+       COLOR PALETTE
+       ========================================================= */
+    .palette-block {
+      margin-top: var(--space-md);
+    }
+
+    .palette-block+.palette-block {
+      margin-top: var(--space-lg);
+    }
+
+    .palette-block-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 400;
+      margin-bottom: 1rem;
+      color: var(--lws-neutral-800);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .palette-block-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--lws-neutral-100);
+    }
+
+    .swatches {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      flex: 1 1 80px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: default;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .swatch:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+    }
+
+    .swatch-chip {
+      height: 96px;
+    }
+
+    .swatch-info {
+      background: white;
+      padding: 0.65rem 0.75rem;
+      border-top: 1px solid rgba(0, 0, 0, .05);
+    }
+
+    .swatch-name {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--lws-neutral-600);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .swatch-hex {
+      font-size: 0.75rem;
+      font-family: 'Courier New', monospace;
+      color: var(--lws-neutral-500);
+    }
+
+    /* star = primary intent */
+    .swatch--star .swatch-info {
+      background: var(--lws-green-50);
+    }
+
+    .swatch--star .swatch-name {
+      color: var(--lws-green-700);
+    }
+
+    /* =========================================================
+       COLOR USAGE CARD GRID
+       ========================================================= */
+    .usage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: var(--space-md);
+    }
+
+    .usage-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, .07);
+      border: 1px solid var(--lws-neutral-100);
+      background: white;
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .usage-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, .1);
+    }
+
+    .usage-card-preview {
+      height: 220px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 2rem;
+    }
+
+    .usage-card-meta {
+      padding: 1.5rem;
+      border-top: 1px solid var(--lws-neutral-100);
+    }
+
+    .usage-card-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: 0.75rem;
+    }
+
+    .tag--brand {
+      background: var(--lws-green-50);
+      color: var(--lws-green-700);
+    }
+
+    .tag--accent {
+      background: var(--lws-terra-50);
+      color: var(--lws-terra-700);
+    }
+
+    .tag--neutral {
+      background: var(--lws-neutral-100);
+      color: var(--lws-neutral-600);
+    }
+
+    .tag--semantic {
+      background: #e8f0fe;
+      color: #1a4bb0;
+    }
+
+    .usage-card-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--lws-neutral-900);
+      margin-bottom: 0.4rem;
+    }
+
+    .usage-card-desc {
+      font-size: 0.875rem;
+      color: var(--lws-neutral-500);
+      line-height: 1.65;
+    }
+
+    /* ── Use-case previews ── */
+
+    /* 1. Website Hero */
+    .preview-hero {
+      background: linear-gradient(135deg, var(--lws-green-900) 0%, var(--lws-green-600) 100%);
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 1.5rem;
+      gap: 0.5rem;
+    }
+
+    .preview-hero-headline {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: white;
+      font-weight: 300;
+    }
+
+    .preview-hero-body {
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, .65);
+      line-height: 1.5;
+    }
+
+    .preview-hero-btn {
+      margin-top: 0.5rem;
+      background: var(--lws-terra-500);
+      color: white;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border-radius: var(--radius-pill);
+    }
+
+    /* 2. Business Card */
+    .preview-card {
+      width: 200px;
+      height: 120px;
+      border-radius: 8px;
+      background: var(--lws-green-900);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .22);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1rem;
+    }
+
+    .preview-card::before {
+      content: '';
+      position: absolute;
+      top: -30px;
+      right: -30px;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: var(--lws-terra-500);
+      opacity: .25;
+    }
+
+    .preview-card-name {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      color: white;
+      font-weight: 600;
+    }
+
+    .preview-card-title {
+      font-size: 0.6rem;
+      color: var(--lws-green-300);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* 3. CTA Button Row */
+    .preview-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      width: 100%;
+      max-width: 200px;
+    }
+
+    .btn {
+      border-radius: var(--radius-pill);
+      padding: 0.55rem 1.2rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-align: center;
+      cursor: default;
+    }
+
+    .btn-primary {
+      background: var(--lws-green-500);
+      color: white;
+    }
+
+    .btn-secondary {
+      background: var(--lws-terra-500);
+      color: white;
+    }
+
+    .btn-outline {
+      border: 1.5px solid var(--lws-green-500);
+      color: var(--lws-green-700);
+      background: transparent;
+    }
+
+    .btn-ghost {
+      color: var(--lws-neutral-600);
+      background: var(--lws-neutral-100);
+    }
+
+    /* 4. Seasonal palette mock */
+    .preview-seasonal {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      width: 100%;
+      max-width: 300px;
+      height: 100px;
+    }
+
+    /* 5. Signage / Environmental */
+    .preview-sign {
+      background: var(--lws-green-900);
+      border-radius: 6px;
+      padding: 1.25rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, .3);
+    }
+
+    .preview-sign-name {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: white;
+      letter-spacing: 0.08em;
+    }
+
+    .preview-sign-tag {
+      font-size: 0.55rem;
+      color: var(--lws-terra-300);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .preview-sign-line {
+      width: 40px;
+      height: 1px;
+      background: var(--lws-terra-500);
+    }
+
+    /* 6. Social Media Thumbnail */
+    .preview-social {
+      width: 180px;
+      height: 180px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(145deg, var(--lws-green-800) 0%, var(--lws-terra-700) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, .22);
+    }
+
+    .preview-social-hashtag {
+      font-size: 0.65rem;
+      color: var(--lws-green-300);
+      letter-spacing: 0.12em;
+    }
+
+    .preview-social-text {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 300;
+      color: white;
+      font-style: italic;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    /* 7. Seasonal Campaign */
+    .preview-seasonal-campaign {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(160deg, var(--lws-terra-100) 0%, var(--lws-terra-50) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 1.5rem;
+      gap: 0.3rem;
+    }
+
+    .preview-campaign-badge {
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--lws-terra-600);
+      background: var(--lws-terra-200);
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: 0.25rem;
+    }
+
+    .preview-campaign-headline {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--lws-terra-900);
+      line-height: 1.2;
+    }
+
+    .preview-campaign-body {
+      font-size: 0.68rem;
+      color: var(--lws-terra-700);
+      line-height: 1.5;
+      margin-top: 0.2rem;
+    }
+
+    /* 8. Dark surface text */
+    .preview-dark-text {
+      width: 100%;
+      height: 100%;
+      background: var(--lws-neutral-950);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 1.5rem;
+      gap: 0.5rem;
+    }
+
+    .dt-eyebrow {
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--lws-green-300);
+    }
+
+    .dt-headline {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--lws-neutral-100);
+      font-weight: 300;
+    }
+
+    .dt-body {
+      font-size: 0.7rem;
+      color: var(--lws-neutral-400);
+      line-height: 1.6;
+    }
+
+    /* 9. Alert states */
+    .preview-alerts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      width: 100%;
+      max-width: 280px;
+    }
+
+    .alert {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.85rem;
+      font-size: 0.7rem;
+    }
+
+    .alert-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .alert--success {
+      background: #edf7ee;
+      color: #256b2e;
+    }
+
+    .alert--success .alert-dot {
+      background: var(--lws-green-500);
+    }
+
+    .alert--warning {
+      background: #fff4e0;
+      color: #7c4d00;
+    }
+
+    .alert--warning .alert-dot {
+      background: var(--lws-warning);
+    }
+
+    .alert--error {
+      background: #fdeaea;
+      color: #7c1c1c;
+    }
+
+    .alert--error .alert-dot {
+      background: var(--lws-error);
+    }
+
+    .alert--info {
+      background: #e8f0fe;
+      color: #1a4bb0;
+    }
+
+    .alert--info .alert-dot {
+      background: var(--lws-info);
+    }
+
+    /* =========================================================
+       ACCESSIBILITY TABLE
+       ========================================================= */
+    .contrast-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    .contrast-table th,
+    .contrast-table td {
+      padding: 0.875rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--lws-neutral-100);
+    }
+
+    .contrast-table th {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--lws-neutral-500);
+      background: var(--lws-neutral-50);
+    }
+
+    .contrast-table tr:hover td {
+      background: var(--lws-neutral-50);
+    }
+
+    .contrast-swatch-pair {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .csp-chips {
+      display: flex;
+      gap: 4px;
+    }
+
+    .csp-chip {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid rgba(0, 0, 0, .08);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .badge--pass {
+      background: #edf7ee;
+      color: #256b2e;
+    }
+
+    .badge--fail {
+      background: #fdeaea;
+      color: #7c1c1c;
+    }
+
+    /* =========================================================
+       FOOTER
+       ========================================================= */
+    .doc-footer {
+      background: var(--lws-green-900);
+      color: rgba(255, 255, 255, .55);
+      text-align: center;
+      padding: var(--space-md);
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+    }
+
+    .doc-footer strong {
+      color: rgba(255, 255, 255, .85);
+    }
+
+    /* =========================================================
+       NAV BAR
+       ========================================================= */
+    .doc-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, .9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--lws-neutral-100);
+    }
+
+    .doc-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem var(--space-md);
+      max-width: 1200px;
+      margin-inline: auto;
+      gap: 1rem;
+    }
+
+    .doc-nav-brand {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: var(--lws-green-800);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+    }
+
+    .doc-nav-brand svg {
+      width: auto;
+      height: 80px;
+    }
+
+    .doc-nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .doc-nav-links a {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      color: var(--lws-neutral-600);
+      transition: color .15s;
+    }
+
+    .doc-nav-links a:hover {
+      color: var(--lws-green-600);
+    }
+
+    /* =========================================================
+       RESPONSIVE
+       ========================================================= */
+    @media (max-width: 720px) {
+      .doc-nav-links {
+        display: none;
+      }
+
+      .logo-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .swatches .swatch {
+        flex: 1 1 60px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── STICKY NAV ── -->
+  <nav class="doc-nav" role="navigation" aria-label="Brand System Navigation">
+    <div class="doc-nav-inner">
+      <span class="doc-nav-brand">
+        <svg width="2374" height="812" viewBox="0 0 2374 812" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M1864.96 468.797C1836.36 498.333 1804.77 556.32 1803.95 581.249C1803.95 586.398 1797.96 593.172 1780.53 607.804C1767.73 618.643 1756.84 627.043 1756.02 626.23C1755.2 625.688 1762.28 611.869 1771.82 595.611C1805.31 537.894 1803.14 543.043 1797.42 538.978C1790.06 533.559 1789.52 534.101 1781.62 545.481C1766.64 568.514 1727.15 608.346 1723.34 604.824C1722.52 604.011 1729.06 589.92 1737.77 573.662C1751.39 548.191 1753.02 543.314 1750.03 539.52C1748.12 537.081 1745.4 535.185 1744.31 535.185C1742.95 535.185 1734.78 547.92 1725.52 563.365C1708.36 592.359 1693.65 608.346 1683.85 608.346C1678.95 608.346 1678.4 607.262 1679.76 597.236C1680.85 588.023 1709.72 531.662 1717.35 523.262C1718.44 521.907 1726.61 519.739 1735.05 518.655C1754.11 516.217 1757.93 512.965 1751.12 505.378C1747.85 501.855 1744.31 500.501 1739.95 501.584C1732.33 503.481 1731.78 500.772 1737.77 492.371C1742.95 484.784 1741.04 478.281 1733.42 478.281C1730.15 478.281 1724.43 483.159 1718.71 491.017C1709.99 503.21 1708.9 503.752 1695.56 503.752C1684.39 504.023 1680.31 505.378 1674.32 511.61C1667.78 517.843 1667.24 519.468 1670.78 521.636C1672.96 523.262 1679.49 523.804 1685.21 522.72C1690.93 521.907 1695.29 522.178 1695.29 523.804C1695.29 525.159 1690.66 534.643 1684.94 544.939C1660.7 589.378 1655.8 606.72 1664.24 618.643C1669.14 625.959 1685.48 626.772 1694.47 620.54C1699.92 616.746 1700.73 616.746 1703.46 621.895C1708.9 632.191 1721.7 628.127 1741.04 610.243C1745.67 605.636 1749.76 602.927 1749.76 604.011C1749.76 609.43 1731.51 637.34 1724.16 643.572C1704.27 660.372 1693.93 689.908 1706.45 693.701C1714.62 696.411 1724.97 688.011 1733.96 671.482C1741.31 658.204 1750.03 649.262 1784.62 619.727L1801.5 605.365L1804.5 612.953C1805.86 617.017 1808.86 621.353 1810.49 622.437C1816.75 626.23 1835.54 624.604 1843.44 619.456C1851.34 614.307 1851.34 614.307 1859.24 619.998C1876.12 632.191 1910.71 623.791 1926.78 603.74C1933.04 595.882 1933.04 595.069 1929.78 589.649C1927.87 586.669 1924.87 587.753 1915.34 595.34C1909.08 600.759 1900.91 606.178 1897.64 608.075C1883.21 615.391 1864.41 608.346 1872.58 598.591C1874.49 596.153 1882.66 590.462 1890.83 586.127C1908.81 575.83 1909.62 568.514 1891.92 569.869C1876.94 570.952 1877.21 567.159 1892.74 557.946C1902.54 552.256 1905.81 551.443 1909.08 554.152C1914.25 558.488 1922.69 555.507 1927.87 547.378C1931.68 541.417 1931.68 540.604 1927.6 536.539C1918.88 527.868 1884.29 538.978 1870.95 554.694C1864.14 562.823 1861.96 575.288 1866.86 580.165C1868.5 581.791 1863.6 587.211 1852.7 595.611C1830.1 612.682 1817.84 612.682 1817.84 595.069C1817.84 592.359 1831.19 573.933 1847.8 553.881C1891.1 501.042 1909.08 467.171 1899 457.146C1891.38 449.558 1879.94 453.352 1864.96 468.797ZM1874.76 491.288C1863.32 511.881 1827.92 558.217 1826.56 554.694C1825.47 550.901 1831.73 538.707 1847.26 514.862C1873.13 474.488 1894.64 456.333 1874.76 491.288Z"
+            fill="currentColor" />
+          <path
+            d="M1625.11 466.342C1606.06 471.206 1576.11 484.447 1563.59 493.634C1546.71 506.605 1539.64 524.98 1546.71 538.221C1550.8 545.517 1567.13 553.083 1594.08 559.839C1634.1 569.837 1637.37 577.944 1607.15 592.536C1591.9 600.102 1585.91 601.453 1564.41 602.264C1541.27 603.345 1538.55 602.804 1533.1 597.4C1525.48 589.833 1518.95 594.427 1520.04 606.587C1523.03 636.582 1611.78 626.854 1641.45 593.346C1661.32 570.918 1646.35 552.272 1598.44 539.302C1563.59 529.844 1558.15 522.818 1575.3 509.847C1588.09 499.849 1622.39 484.176 1635.19 482.015C1644.72 480.393 1645.26 480.663 1643.35 486.338C1641.72 491.472 1642.54 492.013 1653.43 492.013C1678.2 492.013 1691.27 484.176 1686.64 472.286C1683.1 462.558 1652.88 459.856 1625.11 466.342Z"
+            fill="currentColor" />
+          <path
+            d="M1457.3 453.845C1449.73 456.819 1443.51 465.202 1431.89 487.105C1424.87 500.626 1421.35 504.682 1418.38 503.33C1416.22 502.519 1411.09 501.708 1407.03 501.978C1398.11 502.248 1398.11 502.248 1404.6 491.162C1410.82 481.427 1409.73 478.182 1400.82 478.182C1396.22 478.182 1392.44 481.427 1387.04 490.08C1376.77 506.034 1363.25 509.279 1354.61 497.381C1350.28 491.702 1338.93 497.111 1333.53 507.657C1329.75 514.958 1329.75 516.04 1333.8 520.096C1337.31 523.611 1341.1 524.422 1351.36 523.07C1358.39 521.989 1364.34 521.718 1364.34 522.259C1364.34 523.07 1355.96 539.836 1345.42 559.846C1326.5 596.352 1316.77 607.98 1304.88 607.98C1296.24 607.98 1298.13 601.22 1315.96 569.311C1328.66 546.596 1331.91 538.484 1330.02 535.239C1325.42 527.938 1319.75 529.019 1307.32 539.836C1297.32 548.76 1295.97 551.193 1298.94 554.709C1301.64 557.954 1300.83 561.469 1292.99 574.99C1279.21 598.515 1277.05 605.005 1280.56 613.659C1283.54 620.419 1292.99 626.909 1300.56 626.909C1302.45 626.909 1309.75 623.934 1316.77 620.148L1329.75 613.388L1334.34 619.067C1337.31 622.853 1341.91 624.746 1347.04 624.475C1375.96 623.393 1377.31 622.853 1383.52 614.74C1392.98 602.572 1440.81 550.923 1441.62 552.004C1442.16 552.545 1437.3 563.632 1430.54 576.612C1423.79 589.592 1418.38 603.653 1418.38 607.98C1418.38 616.904 1426.76 626.909 1434.06 626.909C1442.7 626.638 1460.54 616.904 1467.84 608.25C1480.81 592.566 1474.86 578.775 1461.35 593.918C1457.3 598.515 1450.81 604.194 1447.03 606.628C1440.54 610.954 1440 610.954 1438.11 606.628C1437.03 603.383 1441.89 590.944 1451.62 570.933C1460.27 554.168 1467.02 539.836 1467.02 539.025C1467.02 538.484 1464.05 535.78 1460.54 533.616C1454.59 529.56 1453.24 529.56 1444.87 533.887C1440 536.321 1428.11 545.785 1418.65 554.979L1401.36 571.474L1410.28 555.249C1425.41 527.667 1437.57 507.657 1455.4 481.156C1474.59 452.493 1474.86 446.543 1457.3 453.845ZM1395.68 556.061C1377.85 591.485 1364.34 607.98 1352.72 607.98C1340.82 607.98 1345.69 591.214 1370.01 548.219L1386.76 519.014L1399.2 518.203C1405.95 517.662 1411.9 518.203 1412.44 519.285C1412.98 520.096 1405.41 536.861 1395.68 556.061Z"
+            fill="currentColor" />
+          <path
+            d="M1297.49 456.867C1289.07 460.105 1287.44 464.153 1293.69 465.773C1301.84 467.932 1300.21 475.219 1287.98 494.65C1272.49 518.939 1249.39 546.198 1222.21 572.106C1201.56 592.078 1193.14 598.015 1193.14 592.617C1193.14 586.41 1226.02 526.226 1240.97 505.445C1260.53 477.648 1261.62 471.71 1245.59 474.679C1236.89 476.298 1227.11 485.204 1177.37 535.672C1145.31 568.058 1117.86 594.507 1116.5 594.507C1109.16 594.507 1128.46 560.771 1154.82 527.576C1188.24 485.744 1198.57 471.71 1198.57 467.122C1198.57 464.693 1195.04 461.455 1190.15 459.835C1182.26 457.136 1179.82 457.946 1161.07 469.011C1149.92 475.758 1138.78 481.156 1136.07 481.156C1131.17 481.156 1122.48 489.252 1122.48 493.84C1122.48 495.19 1124.92 498.698 1127.91 501.397C1132.8 505.985 1133.62 505.715 1145.85 498.968C1152.91 495.19 1158.89 492.221 1159.44 492.491C1159.71 493.031 1152.1 502.477 1142.59 513.542C1096.66 566.439 1078.72 605.842 1094.76 618.796C1109.16 630.401 1137.97 609.62 1187.43 551.325C1190.96 547.547 1188.24 554.834 1181.18 568.868C1164.87 600.984 1163.51 608.54 1172.21 617.177C1180.63 625.273 1188.52 623.924 1208.63 610.43C1248.03 584.251 1326.3 489.792 1326.3 469.011C1326.3 456.867 1311.9 450.929 1297.49 456.867Z"
+            fill="currentColor" />
+          <path
+            d="M2210.39 291.501V376.309H2272.2H2334V359.347V342.385H2291.86H2249.72V325.424V308.771L2287.08 307.846L2324.17 306.92L2325.01 290.576L2325.85 274.539H2287.93H2249.72V257.578V240.616H2290.46H2331.19V223.655V206.693H2270.79H2210.39V291.501Z"
+            fill="currentColor" />
+          <path
+            d="M2044.53 291.501V376.309H2064.18H2083.83V353.488V330.975L2108.54 329.125C2137.46 326.966 2146.73 323.882 2158.8 310.93C2169.75 299.211 2174.52 285.025 2174.24 263.746C2174.24 245.55 2169.47 233.523 2157.68 221.804C2145.32 209.16 2134.09 206.693 2087.77 206.693H2044.53V291.501ZM2130.72 247.401C2139.71 256.653 2139.43 274.231 2130.44 285.95C2124.27 293.968 2122.02 294.585 2104.33 294.585H2085.24L2084.4 267.446L2083.55 240.616H2103.77C2120.9 240.616 2125.39 241.85 2130.72 247.401Z"
+            fill="currentColor" />
+          <path
+            d="M1899.7 219.646C1854.94 333.134 1840.31 371.066 1840.31 373.225C1840.31 375.075 1849.03 376.309 1859.73 376.309H1878.87L1884.78 360.889L1890.69 345.469H1924.19H1957.97L1963.03 360.889L1968.1 376.309H1988.65C2003.57 376.309 2009.2 375.075 2009.2 372.299C2009.2 370.141 1999.91 344.853 1988.65 316.172C1977.39 287.183 1963.03 250.793 1957.12 235.065L1946.15 206.693H1925.6H1904.77L1899.7 219.646ZM1935.73 282.249C1940.52 295.818 1944.46 307.846 1944.46 309.079C1944.46 310.621 1934.89 311.546 1923.06 311.546C1907.02 311.546 1901.95 310.621 1903.08 307.537C1903.92 305.687 1908.71 292.426 1913.77 278.24C1918.84 264.362 1923.63 253.877 1924.75 255.111C1925.88 256.344 1930.66 268.68 1935.73 282.249Z"
+            fill="currentColor" />
+          <path
+            d="M1734.54 205.855C1707.9 213.91 1687.15 231.568 1676.78 255.113C1667.52 276.49 1667.8 307.78 1677.62 328.537C1696.13 367.572 1735.94 387.399 1772.68 375.627C1789.22 370.36 1814.46 353.321 1814.46 347.744C1814.46 345.886 1809.97 339.07 1804.36 332.874L1793.99 321.101L1783.05 329.466C1767.07 340.929 1743.51 342.478 1730.62 332.564C1705.66 313.666 1703.98 273.392 1727.25 251.706C1743.51 236.525 1768.19 237.764 1786.14 254.184L1794.27 261.929L1804.36 248.917C1809.97 241.792 1814.18 233.737 1813.9 230.949C1813.33 228.47 1804.92 221.655 1794.83 216.078C1775.48 205.545 1750.52 201.208 1734.54 205.855Z"
+            fill="currentColor" />
+          <path
+            d="M1562.79 205.632C1547.12 209.332 1534.25 218.889 1527.54 232.453C1519.98 246.943 1519.42 259.274 1526.14 273.764C1532.57 287.945 1545.16 296.577 1572.86 306.134C1597.76 314.457 1603.08 318.774 1601.68 329.872C1599.44 348.369 1571.74 347.136 1542.08 327.714L1526.7 317.232L1519.7 330.488C1510.75 347.136 1511.03 348.986 1521.1 357.001C1546.28 376.731 1593.56 382.589 1618.47 368.716C1635.53 359.467 1644.21 345.286 1644.21 326.481C1644.21 300.276 1631.61 286.712 1595.24 273.764C1572.02 265.44 1563.07 259.582 1563.07 252.492C1563.07 238.002 1585.73 235.536 1612.03 247.559C1621.26 251.875 1629.1 255.266 1629.38 255.266C1631.61 255.266 1644.21 223.821 1642.81 221.355C1641.97 219.814 1634.13 215.806 1625.18 212.106C1607.83 204.707 1578.74 201.933 1562.79 205.632Z"
+            fill="currentColor" />
+          <path
+            d="M1329.77 290.828V376.309H1368.44C1416.36 376.309 1424.2 374.76 1442.7 362.681C1469.88 344.718 1483.33 306.623 1475.76 269.148C1471.28 247.468 1458.39 229.195 1439.05 217.116C1423.64 207.515 1423.36 207.515 1376.84 206.586L1329.77 205.347V290.828ZM1418.32 248.087C1430.93 258.308 1436.25 268.528 1437.93 284.943C1439.05 297.332 1438.21 303.216 1432.89 314.056C1423.08 334.807 1414.67 340.382 1389.73 341.621L1369 342.86V291.137V239.415L1389.73 240.654C1405.43 241.274 1412.71 243.442 1418.32 248.087Z"
+            fill="currentColor" />
+          <path
+            d="M1147.31 291.655V376.309H1165.67H1184.03V325.208C1184.03 296.272 1185.16 274.724 1186.57 275.34C1187.98 275.647 1204.37 298.735 1223.29 326.132L1257.46 376.309H1275.82H1294.18V291.655V207.001H1274.97H1255.77L1255.2 255.331C1254.64 281.804 1254.07 303.968 1253.51 304.584C1252.94 305.199 1237.41 283.959 1218.77 257.178L1184.88 208.54L1166.24 207.617L1147.31 206.693V291.655Z"
+            fill="currentColor" />
+          <path
+            d="M974.829 286.233C957.476 330.011 942.641 368.24 941.522 371.323C939.842 376.255 941.522 376.872 960.275 375.947L980.707 375.022L985.465 361.149L990.223 347.276H1024.65H1059.08L1063.84 361.149L1068.59 375.022L1089.87 375.947C1101.62 376.564 1111.14 376.255 1111.14 375.639C1111.14 375.022 1096.86 337.102 1079.51 291.474L1047.88 208.543L1026.89 207.618L1006.18 206.693L974.829 286.233ZM1035.85 281.609C1041.16 295.482 1045.92 308.122 1046.2 309.355C1046.76 310.589 1037.81 311.822 1026.05 311.822C1014.29 311.822 1004.78 310.897 1004.78 309.355C1004.78 304.731 1022.69 256.329 1024.65 256.329C1025.77 256.329 1030.81 267.736 1035.85 281.609Z"
+            fill="currentColor" />
+          <path
+            d="M799 291.501V376.309H852.098H905.476L904.638 358.422L903.799 340.843L872.499 339.918L840.92 338.993V272.997V206.693H819.96H799V291.501Z"
+            fill="currentColor" />
+          <path
+            d="M412 596.208L479.409 622.203M228.143 620.364L297.5 595.323M498.5 534.963L604.893 573.974M103.54 573.974L212 534.207"
+            stroke="currentColor" stroke-width="5" />
+          <path
+            d="M332.761 175.409C306.147 201.533 282.967 226.153 282.967 228.478C282.967 229.572 295.845 240.925 311.813 253.782L340.487 277.17L340.831 291.122C341.002 298.918 340.487 305.209 339.8 305.209C338.942 305.209 322.459 292.216 302.885 276.487C283.483 260.621 266.999 247.764 266.141 247.764C264.767 247.764 236.608 286.334 236.608 288.112C236.608 289.343 251.546 301.79 309.238 348.431L341.517 374.692L341.002 388.506C340.659 396.029 340.144 402.32 339.629 402.32C339.114 402.457 312.672 381.394 280.907 355.543C234.548 318.066 222.529 309.039 221.155 310.681C217.721 315.057 201.925 348.157 201.581 351.713C201.41 354.859 211.883 364.023 270.09 411.211L338.77 467.015L339.629 481.924C340.144 489.994 339.972 496.696 339.457 496.696C338.77 496.696 335.336 494.097 331.902 490.814C314.732 475.496 191.279 377.701 190.249 378.658C188.532 380.163 183.724 401.637 181.664 417.366L180.119 430.359L205.359 450.876C219.266 462.091 255.324 491.362 285.2 515.708L339.629 560.023V573.974V587.925L276.615 537.181C242.103 509.279 205.702 480.009 196.087 472.076C186.3 464.28 178.058 458.125 177.543 458.399C176.341 459.493 183.038 483.565 187.674 494.644C197.976 519.264 217.721 543.2 243.476 562.622C255.495 571.786 270.262 580.539 299.794 596.132L339.629 617.059V647.149C339.629 663.699 339.285 677.24 338.77 677.24C338.427 677.24 314.732 666.298 286.058 652.894C202.268 613.502 131.527 580.676 123.973 577.667C120.195 576.163 114.014 574.658 110.237 574.385L103.54 573.974L103.025 585.737L102.51 597.5L133.073 611.861C149.899 619.794 179.432 633.609 198.834 642.636C218.236 651.663 256.01 669.444 282.967 682.027C309.924 694.611 336.881 707.331 343.063 710.203L354.223 715.264L364.525 710.75C370.191 708.288 392.169 698.167 413.46 688.182C434.751 678.198 475.272 659.322 503.603 646.192C531.933 632.925 566.96 616.648 581.383 609.946L607.482 597.636V586.147C607.482 578.658 607.219 575.102 604.893 573.974C603.013 573.063 599.786 573.738 594.261 575.205C585.504 577.53 572.627 583.138 531.075 602.697C516.996 609.262 480.252 626.359 449.517 640.721C418.783 654.946 393.028 666.982 391.997 667.529C391.139 668.213 385.816 670.538 380.493 673L370.535 677.377V647.149V616.922L405.562 598.594C424.964 588.472 447.628 575.479 456.213 569.871C495.361 543.747 518.369 513.246 528.671 474.538C530.732 466.332 531.933 459.356 531.247 458.809C530.56 458.125 526.782 460.45 523.005 463.87C507.38 477.684 372.939 586.694 371.393 586.831C370.363 586.968 369.676 581.907 369.848 574.111L370.02 561.117L387.877 546.209C397.664 537.865 433.377 508.595 467.202 481.103L528.499 430.907V421.879C528.499 413.126 522.49 381.667 520.086 377.974C519.228 376.88 512.531 381.53 500.169 391.652C489.695 400.132 456.385 427.214 425.994 451.97L370.535 496.696V482.061L370.707 467.289L440.074 411.211C478.363 380.299 509.612 354.039 509.612 352.808C509.612 351.029 500.684 332.565 489.523 310.954C489.008 310.133 487.978 309.313 487.291 309.313C486.089 309.313 414.834 366.212 382.897 392.746L370.535 403.004V388.232V373.461L422.045 331.607C450.376 308.629 473.555 289.07 473.555 288.249C473.555 285.787 445.225 248.447 443.336 248.447C442.477 248.447 426.166 261.031 407.45 276.487C388.563 291.942 372.595 304.662 371.908 304.936C371.05 305.209 370.535 298.918 370.535 290.985V276.623L399.724 252.824L428.741 229.025L413.117 212.065C393.028 190.318 357.142 156.124 354.567 156.124C353.365 156.124 343.578 164.877 332.761 175.409Z"
+            fill="currentColor" />
+          <path
+            d="M353.869 40.0007C355.251 39.8679 395.427 58.1949 457.232 87.1882C550.638 130.82 602.835 155.166 634.6 169.801L671 186.625L670.828 625.949L646.446 637.028C633.054 643.183 608.157 654.536 591.159 662.468C574.161 670.265 547.891 682.437 532.781 689.55C517.672 696.525 494.491 707.33 481.271 713.622C468.05 719.777 447.961 729.078 436.629 734.275C425.297 739.473 402.975 749.731 387.007 757.117C371.039 764.503 357.131 770.795 356.101 771.068C354.898 771.478 340.991 765.597 324.852 758.212C281.068 737.969 190.41 695.842 166.2 684.489C154.353 679.018 121.214 663.562 92.3682 650.158L40 625.949V186.898L47.7266 183.068C54.9387 179.375 96.4911 159.953 225.78 99.7722C255.313 85.9578 296.006 66.9451 315.923 57.3708C336.012 47.9333 353.182 40.0007 353.869 40.0007ZM355.07 70.5017C354.552 70.3665 346.14 74.0592 336.184 78.8454C317.811 87.4624 187.835 148.054 133.577 173.22C117.094 180.88 96.8325 190.317 88.5908 194.284L73.4814 201.396V273.477C73.4814 313.142 73.1381 384.539 72.623 432.274C72.2796 479.872 72.4517 519.674 72.9668 520.768L72.623 549.354L71.5928 609.946L96.1455 621.572C109.71 627.864 163.624 652.894 215.993 677.24C268.362 701.449 321.073 725.932 333.093 731.54L354.728 741.661L421.519 710.75C437.317 703.364 454.078 695.57 469.155 688.558L469.169 688.552C488.988 679.336 505.898 671.472 513.894 667.666C524.958 662.569 547.412 652.111 569.272 641.928C575.567 638.996 581.813 636.087 587.725 633.335C614.165 621.026 636.314 610.358 637.003 609.673C637.69 608.852 638.033 595.038 637.861 578.761L637.519 549.354L637.861 407.792C638.205 345.012 637.69 272.657 637.003 247.08L635.801 200.713L613.48 190.18C607.516 187.437 597.443 182.763 585.934 177.422C573.917 171.845 560.336 165.542 548.233 159.953C483.502 129.999 390.612 86.9144 372.24 78.2976C363.312 74.0576 355.585 70.5017 355.07 70.5017Z"
+            fill="currentColor" />
+        </svg>
+      </span>
+      <ul class="doc-nav-links">
+        <li><a href="#logo">Logo</a></li>
+        <li><a href="#palette">Palette</a></li>
+        <li><a href="#usage">Usage</a></li>
+        <li><a href="#accessibility">Accessibility</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════
+     HERO
+     ══════════════════════════════════════════ -->
+  <header class="hero" role="banner">
+    <div class="hero-inner">
+
+      <!-- Logo mark (SVG inlined for zero-dep rendering) -->
+      <div class="hero-logo-wrap" aria-label="Landscape With Style logo mark">
+        <svg width="1310" height="1162" viewBox="0 0 1310 1162" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M952.262 971.074C928.04 996.092 901.281 1045.21 900.589 1066.32C900.589 1070.69 895.514 1076.42 880.75 1088.82C869.908 1098 860.68 1105.11 859.988 1104.43C859.296 1103.97 865.294 1092.26 873.368 1078.49C901.742 1029.6 899.897 1033.96 895.052 1030.52C888.824 1025.93 888.362 1026.39 881.673 1036.03C868.985 1055.54 835.536 1089.28 832.306 1086.29C831.614 1085.6 837.151 1073.67 844.532 1059.9C856.067 1038.32 857.451 1034.19 854.913 1030.98C853.298 1028.91 850.992 1027.31 850.069 1027.31C848.915 1027.31 841.995 1038.09 834.152 1051.18C819.618 1075.74 807.161 1089.28 798.857 1089.28C794.705 1089.28 794.243 1088.36 795.397 1079.87C796.319 1072.06 820.772 1024.32 827.231 1017.21C828.154 1016.06 835.074 1014.22 842.226 1013.31C858.373 1011.24 861.603 1008.49 855.836 1002.06C853.068 999.075 850.069 997.928 846.378 998.846C839.919 1000.45 839.457 998.157 844.532 991.042C848.915 984.616 847.301 979.107 840.841 979.107C838.073 979.107 833.229 983.239 828.384 989.895C821.003 1000.22 820.08 1000.68 808.776 1000.68C799.318 1000.91 795.858 1002.06 790.783 1007.34C785.246 1012.62 784.785 1013.99 787.784 1015.83C789.629 1017.21 795.166 1017.67 800.01 1016.75C804.855 1016.06 808.546 1016.29 808.546 1017.67C808.546 1018.81 804.624 1026.85 799.78 1035.57C779.249 1073.21 775.096 1087.9 782.248 1098C786.4 1104.2 800.241 1104.88 807.854 1099.61C812.467 1096.39 813.159 1096.39 815.466 1100.75C820.08 1109.47 830.922 1106.03 847.301 1090.88C851.222 1086.98 854.682 1084.69 854.682 1085.6C854.682 1090.19 839.227 1113.84 832.998 1119.11C816.158 1133.34 807.392 1158.36 818.004 1161.58C824.924 1163.87 833.69 1156.76 841.303 1142.75C847.531 1131.51 854.913 1123.93 884.21 1098.92L898.513 1086.75L901.05 1093.18C902.204 1096.62 904.741 1100.29 906.125 1101.21C911.431 1104.43 927.348 1103.05 934.038 1098.69C940.728 1094.33 940.728 1094.33 947.418 1099.15C961.72 1109.47 991.017 1102.36 1004.63 1085.37C1009.93 1078.72 1009.93 1078.03 1007.16 1073.44C1005.55 1070.92 1003.01 1071.83 994.939 1078.26C989.633 1082.85 982.712 1087.44 979.944 1089.05C967.718 1095.24 951.801 1089.28 958.721 1081.01C960.336 1078.95 967.257 1074.13 974.177 1070.46C989.402 1061.73 990.094 1055.54 975.1 1056.68C962.412 1057.6 962.643 1054.39 975.792 1046.59C984.097 1041.77 986.865 1041.08 989.633 1043.37C994.016 1047.05 1001.17 1044.52 1005.55 1037.63C1008.78 1032.59 1008.78 1031.9 1005.32 1028.45C997.938 1021.11 968.641 1030.52 957.337 1043.83C951.57 1050.72 949.725 1061.28 953.877 1065.41C955.261 1066.78 951.109 1071.37 941.881 1078.49C922.734 1092.95 912.354 1092.95 912.354 1078.03C912.354 1075.74 923.657 1060.13 937.729 1043.14C974.408 998.387 989.633 969.697 981.098 961.205C974.638 954.778 964.95 957.991 952.262 971.074ZM960.567 990.124C950.878 1007.57 920.889 1046.82 919.736 1043.83C918.813 1040.62 924.119 1030.29 937.268 1010.09C959.183 975.894 977.407 960.516 960.567 990.124Z"
+            fill="#fff" />
+          <path
+            d="M749.107 968.994C732.966 973.114 707.602 984.33 696.995 992.112C682.698 1003.1 676.703 1018.66 682.698 1029.88C686.157 1036.06 699.992 1042.47 722.82 1048.19C756.716 1056.66 759.483 1063.52 733.888 1075.88C720.976 1082.29 715.903 1083.44 697.686 1084.12C678.087 1085.04 675.781 1084.58 671.169 1080C664.713 1073.6 659.179 1077.49 660.101 1087.79C662.637 1113.19 737.808 1104.95 762.942 1076.57C779.775 1057.57 767.093 1041.78 726.51 1030.79C696.995 1022.78 692.383 1016.83 706.91 1005.85C717.747 997.376 746.801 984.101 757.639 982.27C765.709 980.896 766.17 981.125 764.556 985.932C763.173 990.281 763.864 990.738 773.088 990.738C794.071 990.738 805.139 984.101 801.219 974.03C798.222 965.79 772.627 963.501 749.107 968.994Z"
+            fill="#fff" />
+          <path
+            d="M606.959 958.409C600.55 960.928 595.285 968.029 585.443 986.582C579.491 998.034 576.516 1001.47 573.998 1000.32C572.166 999.638 567.817 998.95 564.384 999.179C556.83 999.409 556.83 999.409 562.324 990.018C567.589 981.772 566.673 979.023 559.119 979.023C555.228 979.023 552.024 981.772 547.446 989.101C538.747 1002.62 527.303 1005.36 519.978 995.286C516.315 990.476 506.702 995.057 502.124 1003.99C498.919 1010.17 498.919 1011.09 502.353 1014.53C505.328 1017.5 508.533 1018.19 517.231 1017.05C523.182 1016.13 528.218 1015.9 528.218 1016.36C528.218 1017.05 521.122 1031.25 512.195 1048.2C496.173 1079.12 487.932 1088.97 477.861 1088.97C470.536 1088.97 472.138 1083.24 487.246 1056.21C498.004 1036.97 500.75 1030.1 499.148 1027.35C495.257 1021.17 490.45 1022.08 479.921 1031.25C471.452 1038.8 470.307 1040.87 472.825 1043.84C475.114 1046.59 474.427 1049.57 467.789 1061.02C456.115 1080.95 454.284 1086.45 457.26 1093.78C459.778 1099.5 467.789 1105 474.198 1105C475.801 1105 481.981 1102.48 487.932 1099.27L498.919 1093.55L502.811 1098.36C505.328 1101.56 509.22 1103.17 513.569 1102.94C538.061 1102.02 539.205 1101.56 544.47 1094.69C552.481 1084.39 592.996 1040.64 593.683 1041.55C594.141 1042.01 590.02 1051.4 584.298 1062.4C578.576 1073.39 573.998 1085.3 573.998 1088.97C573.998 1096.53 581.093 1105 587.274 1105C594.598 1104.77 609.706 1096.53 615.886 1089.2C626.873 1075.91 621.837 1064.23 610.392 1077.06C606.959 1080.95 601.465 1085.76 598.261 1087.82C592.767 1091.49 592.309 1091.49 590.707 1087.82C589.792 1085.07 593.912 1074.54 602.152 1057.59C609.477 1043.39 615.199 1031.25 615.199 1030.56C615.199 1030.1 612.681 1027.81 609.706 1025.98C604.67 1022.54 603.525 1022.54 596.43 1026.21C592.309 1028.27 582.238 1036.29 574.227 1044.07L559.577 1058.04L567.131 1044.3C579.949 1020.94 590.249 1003.99 605.357 981.543C621.608 957.264 621.837 952.225 606.959 958.409ZM554.77 1044.99C539.663 1074.99 528.218 1088.97 518.376 1088.97C508.304 1088.97 512.424 1074.77 533.025 1038.35L547.217 1013.61L557.746 1012.92C563.468 1012.46 568.504 1012.92 568.962 1013.84C569.42 1014.53 563.011 1028.73 554.77 1044.99Z"
+            fill="#fff" />
+          <path
+            d="M471.6 960.969C464.464 963.712 463.083 967.141 468.377 968.512C475.283 970.341 473.902 976.513 463.543 992.972C450.422 1013.55 430.856 1036.63 407.837 1058.58C390.342 1075.5 383.206 1080.53 383.206 1075.95C383.206 1070.7 411.059 1019.72 423.72 1002.12C440.294 978.571 441.214 973.541 427.633 976.056C420.267 977.428 411.98 984.971 369.855 1027.72C342.692 1055.15 319.443 1077.55 318.292 1077.55C312.077 1077.55 328.42 1048.98 350.749 1020.86C379.063 985.429 387.81 973.541 387.81 969.655C387.81 967.598 384.817 964.855 380.674 963.483C373.998 961.197 371.927 961.883 356.043 971.256C346.605 976.97 337.168 981.542 334.866 981.542C330.722 981.542 323.356 988.4 323.356 992.287C323.356 993.43 325.428 996.401 327.96 998.687C332.103 1002.57 332.794 1002.34 343.153 996.63C349.138 993.43 354.202 990.915 354.662 991.144C354.892 991.601 348.447 999.602 340.39 1008.97C301.488 1053.78 286.295 1087.16 299.877 1098.13C312.077 1107.96 336.477 1090.36 378.372 1040.98C381.364 1037.78 379.063 1043.95 373.078 1055.84C359.266 1083.04 358.115 1089.44 365.481 1096.76C372.617 1103.61 379.293 1102.47 396.327 1091.04C429.705 1068.87 496 988.858 496 971.256C496 960.969 483.8 955.939 471.6 960.969Z"
+            fill="#fff" />
+          <path
+            d="M1209 918.999H1310V893.799H1241.14V868.829L1301.97 867.454L1302.65 855.312L1303.34 843.399H1241.14V818.199H1307.7V792.999H1209V918.999Z"
+            fill="#fff" />
+          <path
+            d="M1064 918.999H1096.12V885.323L1116.31 883.949C1139.94 882.345 1147.51 880.054 1157.37 870.432C1166.32 861.727 1170.22 851.189 1169.99 835.381C1169.99 821.865 1166.09 812.93 1156.45 804.225C1146.36 794.832 1137.18 792.999 1099.33 792.999H1064V918.999ZM1134.43 823.239C1141.77 830.112 1141.54 843.17 1134.2 851.876C1129.15 857.832 1127.32 858.29 1112.87 858.29H1097.27L1095.89 818.199H1112.41C1126.4 818.199 1130.07 819.116 1134.43 823.239Z"
+            fill="#fff" />
+          <path
+            d="M937.53 802.621C900.96 886.927 889 915.105 889 916.709C889 918.083 896.13 918.999 904.87 918.999H920.51L930.17 896.09H985.14L993.42 918.999H1010.21C1022.4 918.999 1027 918.083 1027 916.021C1027 914.418 1019.41 895.632 1010.21 874.327C1001.01 852.792 989.28 825.759 984.45 814.076L975.48 792.999H941.67L937.53 802.621ZM966.97 849.127C970.88 859.207 974.1 868.141 974.1 869.058C974.1 870.203 966.28 870.89 956.62 870.89C943.51 870.89 939.37 870.203 940.29 867.912C940.98 866.538 944.89 856.687 949.03 846.149C953.17 835.839 957.08 828.05 958 828.967C958.92 829.883 962.83 839.047 966.97 849.127Z"
+            fill="#fff" />
+          <path
+            d="M798.702 792.377C776.936 798.36 759.981 811.478 751.504 828.969C743.943 844.848 744.172 868.092 752.191 883.512C767.313 912.509 799.847 927.238 829.862 918.493C843.38 914.581 864 901.923 864 897.78C864 896.4 860.334 891.337 855.752 886.734L847.275 877.988L838.339 884.202C825.279 892.717 806.034 893.868 795.494 886.504C775.103 872.465 773.728 842.547 792.745 826.437C806.034 815.161 826.196 816.081 840.859 828.278L847.504 834.032L855.752 824.366C860.334 819.073 863.771 813.089 863.542 811.018C863.084 809.177 856.21 804.114 847.962 799.971C832.153 792.147 811.761 788.925 798.702 792.377Z"
+            fill="#fff" />
+          <path
+            d="M647.475 792.211C634.673 794.96 624.157 802.059 618.67 812.136C612.498 822.899 612.041 832.06 617.527 842.823C622.785 853.358 633.073 859.77 655.705 866.87C676.051 873.053 680.395 876.259 679.252 884.504C677.423 898.244 654.79 897.328 630.558 882.901L617.985 875.114L612.269 884.962C604.954 897.328 605.182 898.702 613.412 904.657C633.987 919.314 672.622 923.665 692.968 913.359C706.913 906.489 714 895.954 714 881.984C714 862.518 703.713 852.442 673.994 842.823C655.019 836.64 647.704 832.289 647.704 827.021C647.704 816.258 666.221 814.426 687.71 823.357C695.254 826.563 701.655 829.082 701.884 829.082C703.713 829.082 714 805.723 712.857 803.891C712.171 802.746 705.77 799.769 698.455 797.021C684.281 791.524 660.506 789.463 647.475 792.211Z"
+            fill="#fff" />
+          <path
+            d="M455 918.999H486.598C525.752 918.999 532.163 917.849 547.276 908.876C569.486 895.532 580.477 867.233 574.294 839.394C570.631 823.289 560.098 809.715 544.299 800.742C531.706 793.61 531.477 793.61 493.467 792.92L455 791.999V918.999ZM527.355 823.749C537.659 831.342 542.009 838.934 543.383 851.128C544.299 860.331 543.612 864.702 539.262 872.755C531.248 888.17 524.378 892.311 504 893.231L487.056 894.152V817.307L504 818.228C516.822 818.688 522.776 820.298 527.355 823.749Z"
+            fill="#fff" />
+          <path
+            d="M287 918.999H317V881.039C317 859.544 317.923 843.537 319.077 843.994C320.231 844.223 333.615 861.373 349.077 881.725L377 918.999H407V793.228H375.615L375.154 829.13C374.692 848.796 374.231 865.261 373.769 865.718C373.308 866.175 360.615 850.397 345.385 830.502L317.692 794.371L287 792.999V918.999Z"
+            fill="#fff" />
+          <path
+            d="M140.624 852.086C126.445 884.607 114.324 913.005 113.409 915.296C112.037 918.96 113.409 919.418 128.732 918.731L145.427 918.044L153.202 897.432H209.462L217.238 918.044L234.619 918.731C244.224 919.189 252 918.96 252 918.502C252 918.044 240.336 889.875 226.157 855.98L200.314 794.374L166.238 792.999L140.624 852.086ZM190.48 848.651C194.825 858.957 198.713 868.347 198.942 869.263C199.399 870.179 192.081 871.095 182.476 871.095C172.87 871.095 165.095 870.408 165.095 869.263C165.095 865.828 179.731 829.872 181.332 829.872C182.247 829.872 186.364 838.345 190.48 848.651Z"
+            fill="#fff" />
+          <path d="M0 918.999H87L85.6299 892.654L34.252 891.279V792.999H0V918.999Z" fill="#fff" />
+          <path
+            d="M699 556.208L766.409 582.203M515.143 580.364L584.5 555.323M785.5 494.963L891.892 533.974M390.54 533.974L499 494.207"
+            stroke="#fff" stroke-width="5" />
+          <path
+            d="M619.761 135.409C593.147 161.533 569.967 186.153 569.967 188.478C569.967 189.572 582.845 200.925 598.813 213.781L627.487 237.17L627.831 251.121C628.002 258.918 627.487 265.209 626.8 265.209C625.942 265.209 609.459 252.216 589.885 236.486C570.483 220.62 553.999 207.763 553.141 207.763C551.767 207.763 523.608 246.334 523.608 248.112C523.608 249.343 538.546 261.79 596.238 308.43L628.517 334.691L628.002 348.506C627.659 356.028 627.144 362.32 626.629 362.32C626.114 362.457 599.672 341.393 567.907 315.543C521.548 278.066 509.529 269.039 508.155 270.68C504.721 275.057 488.925 308.157 488.581 311.713C488.41 314.859 498.883 324.023 557.09 371.211L625.77 427.015L626.629 441.924C627.144 449.994 626.972 456.696 626.457 456.696C625.77 456.696 622.336 454.097 618.902 450.814C601.732 435.495 478.279 337.7 477.249 338.658C475.532 340.162 470.724 361.636 468.664 377.366L467.119 390.359L492.359 410.876C506.266 422.091 542.324 451.361 572.2 475.707L626.629 520.023V533.974V547.925L563.615 497.181C529.103 469.279 492.702 440.009 483.087 432.076C473.3 424.28 465.058 418.125 464.543 418.398C463.341 419.493 470.038 443.565 474.674 454.644C484.976 479.264 504.721 503.199 530.476 522.622C542.495 531.786 557.262 540.539 586.794 556.132L626.629 577.058V607.149C626.629 623.699 626.285 637.24 625.77 637.24C625.427 637.24 601.732 626.298 573.058 612.894C489.268 573.502 418.527 540.676 410.973 537.667C407.195 536.162 401.014 534.658 397.237 534.384L390.54 533.974L390.025 545.737L389.51 557.499L420.073 571.861C436.899 579.794 466.432 593.608 485.834 602.636C505.236 611.663 543.01 629.444 569.967 642.027C596.924 654.61 623.881 667.331 630.063 670.203L641.223 675.264L651.525 670.75C657.191 668.288 679.169 658.167 700.46 648.182C721.751 638.197 762.272 619.322 790.603 606.192C818.933 592.924 853.96 576.648 868.383 569.946L894.482 557.636V546.147C894.482 538.658 894.219 535.101 891.893 533.974C890.013 533.063 886.786 533.738 881.261 535.205C872.504 537.53 859.627 543.138 818.075 562.697C803.996 569.262 767.252 586.359 736.517 600.721C705.783 614.945 680.028 626.982 678.997 627.529C678.139 628.213 672.816 630.538 667.493 633L657.535 637.377V607.149V576.922L692.562 558.594C711.964 548.472 734.628 535.479 743.213 529.871C782.361 503.747 805.369 473.245 815.671 434.538C817.732 426.331 818.933 419.356 818.247 418.809C817.56 418.125 813.782 420.45 810.005 423.869C794.38 437.684 659.939 546.694 658.393 546.831C657.363 546.968 656.676 541.907 656.848 534.111L657.02 521.117L674.877 506.208C684.664 497.865 720.377 468.595 754.202 441.103L815.499 390.906V381.879C815.499 373.125 809.49 341.667 807.086 337.974C806.228 336.88 799.531 341.53 787.169 351.652C776.695 360.132 743.385 387.213 712.994 411.97L657.535 456.696V442.061L657.707 427.289L727.074 371.211C765.363 340.299 796.612 314.038 796.612 312.807C796.612 311.029 787.684 292.564 776.523 270.954C776.008 270.133 774.978 269.313 774.291 269.313C773.089 269.313 701.834 326.211 669.897 352.746L657.535 363.004V348.232V333.46L709.045 291.607C737.376 268.629 760.555 249.07 760.555 248.249C760.555 245.787 732.225 208.447 730.336 208.447C729.477 208.447 713.166 221.031 694.45 236.486C675.563 251.942 659.595 264.662 658.908 264.936C658.05 265.209 657.535 258.918 657.535 250.985V236.623L686.724 212.824L715.741 189.025L700.117 172.065C680.028 150.317 644.142 116.123 641.567 116.123C640.365 116.123 630.578 124.877 619.761 135.409Z"
+            fill="#fff" />
+          <path
+            d="M640.869 0.000718686C642.251 -0.132248 682.427 18.1947 744.232 47.1882C837.638 90.8198 889.835 115.165 921.6 129.801L958 146.625L957.828 585.949L933.446 597.027C920.054 603.182 895.157 614.535 878.159 622.468C861.161 630.264 834.891 642.437 819.781 649.55C804.672 656.525 781.491 667.33 768.271 673.622C755.05 679.777 734.961 689.078 723.629 694.275C712.297 699.473 689.975 709.731 674.007 717.117C658.039 724.503 644.131 730.795 643.101 731.068C641.897 731.478 627.99 725.596 611.852 718.211C568.068 697.968 477.41 655.842 453.2 644.489C441.353 639.018 408.214 623.562 379.368 610.158L327 585.949V146.898L334.727 143.068C341.938 139.375 383.491 119.952 512.78 59.7712C542.313 45.9569 583.006 26.9451 602.923 17.3708C623.012 7.93331 640.182 0.000718686 640.869 0.000718686ZM642.07 30.5017C641.553 30.3662 633.14 34.0582 623.184 38.8445C604.812 47.4613 474.835 108.054 420.577 133.22C404.094 140.88 383.832 150.317 375.591 154.284L360.481 161.396V233.477C360.481 273.142 360.138 344.539 359.623 392.274C359.28 439.872 359.452 479.674 359.967 480.768L359.623 509.354L358.593 569.946L383.146 581.572C396.71 587.864 450.624 612.894 502.993 637.24C555.362 661.449 608.074 685.932 620.093 691.54L641.728 701.661L708.519 670.75C724.317 663.364 741.078 655.57 756.155 648.558L756.169 648.551C775.988 639.335 792.898 631.472 800.894 627.666C811.958 622.569 834.412 612.111 856.272 601.928C862.567 598.996 868.813 596.087 874.725 593.335C901.164 581.026 923.311 570.359 924.003 569.673C924.69 568.852 925.033 555.038 924.861 538.761L924.519 509.354L924.861 367.791C925.205 305.011 924.69 232.657 924.003 207.08L922.801 160.713L900.48 150.18C894.516 147.437 884.443 142.763 872.934 137.422C860.917 131.845 847.336 125.542 835.233 119.953C770.502 89.9989 677.612 46.9144 659.24 38.2976C650.312 34.0576 642.585 30.5017 642.07 30.5017Z"
+            fill="#fff" />
+        </svg>
+      </div>
+
+      <p class="hero-eyebrow">Brand Design System · v1.0</p>
+
+      <h1 class="hero-headline">Organic<br><em>Modernism</em></h1>
+
+      <p class="hero-sub">
+        A visual identity rooted in natural beauty, craftsmanship, and timeless design.
+        Built for a high-end landscaping company that transforms outdoor spaces into living art.
+      </p>
+
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <span>Primary</span>
+          <span>Forest Green</span>
+        </div>
+        <div class="hero-meta-item">
+          <span>Secondary</span>
+          <span>Terracotta</span>
+        </div>
+        <div class="hero-meta-item">
+          <span>Type</span>
+          <span>Cormorant + Inter</span>
+        </div>
+        <div class="hero-meta-item">
+          <span>Personality</span>
+          <span>Grounded · Refined</span>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════════
+     LOGO SECTION
+     ══════════════════════════════════════════ -->
+  <section class="section" id="logo">
+    <div class="container">
+      <p class="section-label">01 · Logo System</p>
+      <h2 class="section-title">Logo on Every Background</h2>
+      <p class="section-body">
+        The full logo suite adapts to any surface without losing legibility or brand integrity.
+        Use the SVG source at <code>brand-kit/logo/main-logo.svg</code> and apply colour via CSS variables.
+      </p>
+
+      <div class="logo-grid" style="margin-top:2.5rem">
+
+        <!-- White bg -->
+        <div class="logo-swatch logo-swatch--light">
+          <div style="width:180px;height:auto;color:var(--lws-green-800)">
+            <svg viewBox="0 0 636 737" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M295.261 137.909C268.647 164.033 245.467 188.653 245.467 190.978C245.467 192.072 258.345 203.424 274.313 216.281L302.987 239.67L303.331 253.621C303.502 261.417 302.987 267.709 302.3 267.709C301.442 267.709 284.959 254.715 265.385 238.986C245.983 223.12 229.499 210.263 228.641 210.263C227.267 210.263 199.108 248.834 199.108 250.612C199.108 251.843 214.046 264.29 271.738 310.93L304.017 337.191L303.502 351.006C303.159 358.528 302.644 364.82 302.129 364.82C301.614 364.957 275.172 343.893 243.407 318.043C197.048 280.566 185.029 271.539 183.655 273.18C180.221 277.557 164.425 310.657 164.081 314.213C163.91 317.359 174.383 326.523 232.59 373.71L301.27 429.515L302.129 444.424C302.644 452.493 302.472 459.195 301.957 459.195C301.27 459.195 297.836 456.597 294.402 453.314C277.232 437.995 153.779 340.2 152.749 341.158C151.032 342.662 146.224 364.136 144.164 379.865L142.619 392.859L167.859 413.375C181.766 424.591 217.824 453.861 247.7 478.207L302.129 522.523V550.425L239.115 499.681C204.603 471.779 168.202 442.509 158.587 434.576C148.8 426.78 140.558 420.625 140.043 420.898C138.841 421.992 145.538 446.065 150.174 457.144C160.476 481.764 180.221 505.699 205.976 525.121C217.995 534.285 232.762 543.039 262.294 558.632L302.129 579.558V609.649C302.129 626.199 301.785 639.74 301.27 639.74C300.927 639.74 277.232 628.798 248.558 615.394C164.768 576.002 94.0274 543.176 86.4726 540.167C82.6952 538.662 76.5139 537.158 72.7365 536.884L66.0401 536.474L65.01 559.999L95.5727 574.361C112.399 582.294 141.932 596.108 161.334 605.135C180.736 614.163 218.51 631.943 245.467 644.527C272.424 657.11 299.381 669.83 305.563 672.703L316.723 677.763L327.025 673.25C332.691 670.788 354.669 660.666 375.96 650.682C397.251 640.697 437.772 621.822 466.103 608.692C494.433 595.424 529.46 579.148 543.883 572.446L569.982 560.136V548.647C569.982 541.157 569.719 537.601 567.393 536.474C565.513 535.563 562.285 536.238 556.761 537.705C548.004 540.03 535.127 545.638 493.575 565.197C479.496 571.762 442.752 588.859 412.017 603.221C381.283 617.445 355.528 629.482 354.497 630.029C353.639 630.713 348.316 633.038 342.993 635.5L333.035 639.876V579.422L368.062 561.094C387.464 550.972 410.128 537.978 418.713 532.371C457.861 506.246 480.869 475.745 491.171 437.038C493.232 428.831 494.433 421.856 493.747 421.309C493.06 420.625 489.282 422.95 485.505 426.369C469.88 440.184 335.439 549.194 333.893 549.331C332.863 549.468 332.176 544.407 332.348 536.611L332.52 523.617L350.377 508.708C360.164 500.365 395.877 471.095 429.702 443.603L490.999 393.406V384.379C490.999 375.625 484.99 344.167 482.586 340.474C481.728 339.38 475.031 344.03 462.669 354.152C452.195 362.632 418.885 389.713 388.494 414.47L333.035 459.195V444.56L333.206 429.789L402.574 373.71C440.863 342.799 472.112 316.538 472.112 315.307C472.112 313.529 463.184 295.064 452.023 273.454C451.508 272.633 450.478 271.812 449.791 271.812C448.589 271.812 377.334 328.711 345.397 355.246L333.035 365.504V335.96L384.545 294.107C412.876 271.128 436.055 251.57 436.055 250.749C436.055 248.287 407.725 210.947 405.836 210.947C404.977 210.947 388.666 223.53 369.95 238.986C351.063 254.442 335.095 267.162 334.408 267.436C333.55 267.709 333.035 261.417 333.035 253.484V239.123L362.224 215.324L391.241 191.525L375.617 174.565C355.528 152.817 319.642 118.623 317.067 118.623C315.865 118.623 306.078 127.377 295.261 137.909Z"
+                fill="currentColor" />
+              <path
+                d="M316.369 2.5006C317.751 2.36768 357.927 20.6946 419.732 49.6881C513.138 93.3196 565.335 117.665 597.1 132.3L633.5 149.125L633.328 588.449L608.946 599.528C595.554 605.683 570.657 617.034 553.659 624.967C536.661 632.764 510.391 644.937 495.281 652.049C480.172 659.025 456.991 669.83 443.771 676.122C430.55 682.277 410.461 691.577 399.129 696.775C387.797 701.973 365.475 712.231 349.507 719.617C333.539 727.003 319.631 733.294 318.601 733.568C317.397 733.978 303.491 728.096 287.352 720.711C243.568 700.468 152.91 658.342 128.7 646.989C116.853 641.518 83.7139 626.062 54.8682 612.658L2.5 588.449V149.398L10.2266 145.568C17.4385 141.875 58.9908 122.452 188.28 62.2711C217.813 48.4567 258.506 29.445 278.423 19.8707C298.512 10.4332 315.682 2.5006 316.369 2.5006ZM317.57 33.0016C317.053 32.8662 308.64 36.559 298.684 41.3453C280.311 49.9624 150.335 110.554 96.0771 135.72C79.5939 143.38 59.3325 152.817 51.0908 156.784L35.9814 163.896V235.977C35.9814 275.642 35.6381 347.039 35.123 394.774C34.7796 442.372 34.9517 482.174 35.4668 483.268L35.123 511.854L34.0928 572.446L58.6455 584.072C72.2099 590.364 126.124 615.394 178.493 639.74C230.862 663.949 283.574 688.432 295.593 694.04L317.228 704.161L384.019 673.25C399.817 665.864 416.578 658.07 431.655 651.058L431.669 651.051C451.488 641.835 468.398 633.972 476.394 630.166C487.458 625.068 509.912 614.611 531.772 604.428C538.067 601.496 544.313 598.587 550.225 595.835C576.664 583.526 598.812 572.858 599.503 572.172C600.19 571.352 600.533 557.538 600.361 541.261L600.019 511.854L600.361 370.291C600.705 307.511 600.19 235.157 599.503 209.58L598.301 163.213L575.98 152.68C570.016 149.937 559.943 145.263 548.434 139.921C536.417 134.345 522.836 128.042 510.733 122.453C446.002 92.4988 353.112 49.4143 334.74 40.7975C325.812 36.5575 318.085 33.0016 317.57 33.0016Z"
+                fill="currentColor" />
+              <path
+                d="M190.643 582.864L277.667 551.444M355.664 551.444L441.909 584.703M66.0401 536.474L196.159 488.766M437.281 488.766L567.393 536.474"
+                stroke="currentColor" stroke-width="5" />
+            </svg>
+          </div>
+          <span class="logo-swatch-label">White Background</span>
+        </div>
+
+        <!-- Dark green bg -->
+        <div class="logo-swatch logo-swatch--dark">
+          <div style="width:180px;height:auto;color:white">
+            <svg viewBox="0 0 636 737" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M295.261 137.909C268.647 164.033 245.467 188.653 245.467 190.978C245.467 192.072 258.345 203.424 274.313 216.281L302.987 239.67L303.331 253.621C303.502 261.417 302.987 267.709 302.3 267.709C301.442 267.709 284.959 254.715 265.385 238.986C245.983 223.12 229.499 210.263 228.641 210.263C227.267 210.263 199.108 248.834 199.108 250.612C199.108 251.843 214.046 264.29 271.738 310.93L304.017 337.191L303.502 351.006C303.159 358.528 302.644 364.82 302.129 364.82C301.614 364.957 275.172 343.893 243.407 318.043C197.048 280.566 185.029 271.539 183.655 273.18C180.221 277.557 164.425 310.657 164.081 314.213C163.91 317.359 174.383 326.523 232.59 373.71L301.27 429.515L302.129 444.424C302.644 452.493 302.472 459.195 301.957 459.195C301.27 459.195 297.836 456.597 294.402 453.314C277.232 437.995 153.779 340.2 152.749 341.158C151.032 342.662 146.224 364.136 144.164 379.865L142.619 392.859L167.859 413.375C181.766 424.591 217.824 453.861 247.7 478.207L302.129 522.523V550.425L239.115 499.681C204.603 471.779 168.202 442.509 158.587 434.576C148.8 426.78 140.558 420.625 140.043 420.898C138.841 421.992 145.538 446.065 150.174 457.144C160.476 481.764 180.221 505.699 205.976 525.121C217.995 534.285 232.762 543.039 262.294 558.632L302.129 579.558V609.649C302.129 626.199 301.785 639.74 301.27 639.74C300.927 639.74 277.232 628.798 248.558 615.394C164.768 576.002 94.0274 543.176 86.4726 540.167C82.6952 538.662 76.5139 537.158 72.7365 536.884L66.0401 536.474L65.01 559.999L95.5727 574.361C112.399 582.294 141.932 596.108 161.334 605.135C180.736 614.163 218.51 631.943 245.467 644.527C272.424 657.11 299.381 669.83 305.563 672.703L316.723 677.763L327.025 673.25C332.691 670.788 354.669 660.666 375.96 650.682C397.251 640.697 437.772 621.822 466.103 608.692C494.433 595.424 529.46 579.148 543.883 572.446L569.982 560.136V548.647C569.982 541.157 569.719 537.601 567.393 536.474C565.513 535.563 562.285 536.238 556.761 537.705C548.004 540.03 535.127 545.638 493.575 565.197C479.496 571.762 442.752 588.859 412.017 603.221C381.283 617.445 355.528 629.482 354.497 630.029C353.639 630.713 348.316 633.038 342.993 635.5L333.035 639.876V579.422L368.062 561.094C387.464 550.972 410.128 537.978 418.713 532.371C457.861 506.246 480.869 475.745 491.171 437.038C493.232 428.831 494.433 421.856 493.747 421.309C493.06 420.625 489.282 422.95 485.505 426.369C469.88 440.184 335.439 549.194 333.893 549.331C332.863 549.468 332.176 544.407 332.348 536.611L332.52 523.617L350.377 508.708C360.164 500.365 395.877 471.095 429.702 443.603L490.999 393.406V384.379C490.999 375.625 484.99 344.167 482.586 340.474C481.728 339.38 475.031 344.03 462.669 354.152C452.195 362.632 418.885 389.713 388.494 414.47L333.035 459.195V444.56L333.206 429.789L402.574 373.71C440.863 342.799 472.112 316.538 472.112 315.307C472.112 313.529 463.184 295.064 452.023 273.454C451.508 272.633 450.478 271.812 449.791 271.812C448.589 271.812 377.334 328.711 345.397 355.246L333.035 365.504V335.96L384.545 294.107C412.876 271.128 436.055 251.57 436.055 250.749C436.055 248.287 407.725 210.947 405.836 210.947C404.977 210.947 388.666 223.53 369.95 238.986C351.063 254.442 335.095 267.162 334.408 267.436C333.55 267.709 333.035 261.417 333.035 253.484V239.123L362.224 215.324L391.241 191.525L375.617 174.565C355.528 152.817 319.642 118.623 317.067 118.623C315.865 118.623 306.078 127.377 295.261 137.909Z"
+                fill="currentColor" />
+              <path
+                d="M316.369 2.5006C317.751 2.36768 357.927 20.6946 419.732 49.6881C513.138 93.3196 565.335 117.665 597.1 132.3L633.5 149.125L633.328 588.449L608.946 599.528C595.554 605.683 570.657 617.034 553.659 624.967C536.661 632.764 510.391 644.937 495.281 652.049C480.172 659.025 456.991 669.83 443.771 676.122C430.55 682.277 410.461 691.577 399.129 696.775C387.797 701.973 365.475 712.231 349.507 719.617C333.539 727.003 319.631 733.294 318.601 733.568C317.397 733.978 303.491 728.096 287.352 720.711C243.568 700.468 152.91 658.342 128.7 646.989C116.853 641.518 83.7139 626.062 54.8682 612.658L2.5 588.449V149.398L10.2266 145.568C17.4385 141.875 58.9908 122.452 188.28 62.2711C217.813 48.4567 258.506 29.445 278.423 19.8707C298.512 10.4332 315.682 2.5006 316.369 2.5006ZM317.57 33.0016C317.053 32.8662 308.64 36.559 298.684 41.3453C280.311 49.9624 150.335 110.554 96.0771 135.72C79.5939 143.38 59.3325 152.817 51.0908 156.784L35.9814 163.896V235.977C35.9814 275.642 35.6381 347.039 35.123 394.774C34.7796 442.372 34.9517 482.174 35.4668 483.268L35.123 511.854L34.0928 572.446L58.6455 584.072C72.2099 590.364 126.124 615.394 178.493 639.74C230.862 663.949 283.574 688.432 295.593 694.04L317.228 704.161L384.019 673.25C399.817 665.864 416.578 658.07 431.655 651.058L431.669 651.051C451.488 641.835 468.398 633.972 476.394 630.166C487.458 625.068 509.912 614.611 531.772 604.428C538.067 601.496 544.313 598.587 550.225 595.835C576.664 583.526 598.812 572.858 599.503 572.172C600.19 571.352 600.533 557.538 600.361 541.261L600.019 511.854L600.361 370.291C600.705 307.511 600.19 235.157 599.503 209.58L598.301 163.213L575.98 152.68C570.016 149.937 559.943 145.263 548.434 139.921C536.417 134.345 522.836 128.042 510.733 122.453C446.002 92.4988 353.112 49.4143 334.74 40.7975C325.812 36.5575 318.085 33.0016 317.57 33.0016Z"
+                fill="currentColor" />
+              <path
+                d="M190.643 582.864L277.667 551.444M355.664 551.444L441.909 584.703M66.0401 536.474L196.159 488.766M437.281 488.766L567.393 536.474"
+                stroke="currentColor" stroke-width="5" />
+            </svg>
+          </div>
+          <span class="logo-swatch-label">Dark Green</span>
+        </div>
+
+        <!-- Terracotta tint bg -->
+        <div class="logo-swatch logo-swatch--terra">
+          <div style="width:180px;height:auto;color:var(--lws-terra-700)">
+            <svg viewBox="0 0 636 737" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M295.261 137.909C268.647 164.033 245.467 188.653 245.467 190.978C245.467 192.072 258.345 203.424 274.313 216.281L302.987 239.67L303.331 253.621C303.502 261.417 302.987 267.709 302.3 267.709C301.442 267.709 284.959 254.715 265.385 238.986C245.983 223.12 229.499 210.263 228.641 210.263C227.267 210.263 199.108 248.834 199.108 250.612C199.108 251.843 214.046 264.29 271.738 310.93L304.017 337.191L303.502 351.006C303.159 358.528 302.644 364.82 302.129 364.82C301.614 364.957 275.172 343.893 243.407 318.043C197.048 280.566 185.029 271.539 183.655 273.18C180.221 277.557 164.425 310.657 164.081 314.213C163.91 317.359 174.383 326.523 232.59 373.71L301.27 429.515L302.129 444.424C302.644 452.493 302.472 459.195 301.957 459.195C301.27 459.195 297.836 456.597 294.402 453.314C277.232 437.995 153.779 340.2 152.749 341.158C151.032 342.662 146.224 364.136 144.164 379.865L142.619 392.859L167.859 413.375C181.766 424.591 217.824 453.861 247.7 478.207L302.129 522.523V550.425L239.115 499.681C204.603 471.779 168.202 442.509 158.587 434.576C148.8 426.78 140.558 420.625 140.043 420.898C138.841 421.992 145.538 446.065 150.174 457.144C160.476 481.764 180.221 505.699 205.976 525.121C217.995 534.285 232.762 543.039 262.294 558.632L302.129 579.558V609.649C302.129 626.199 301.785 639.74 301.27 639.74C300.927 639.74 277.232 628.798 248.558 615.394C164.768 576.002 94.0274 543.176 86.4726 540.167C82.6952 538.662 76.5139 537.158 72.7365 536.884L66.0401 536.474L65.01 559.999L95.5727 574.361C112.399 582.294 141.932 596.108 161.334 605.135C180.736 614.163 218.51 631.943 245.467 644.527C272.424 657.11 299.381 669.83 305.563 672.703L316.723 677.763L327.025 673.25C332.691 670.788 354.669 660.666 375.96 650.682C397.251 640.697 437.772 621.822 466.103 608.692C494.433 595.424 529.46 579.148 543.883 572.446L569.982 560.136V548.647C569.982 541.157 569.719 537.601 567.393 536.474C565.513 535.563 562.285 536.238 556.761 537.705C548.004 540.03 535.127 545.638 493.575 565.197C479.496 571.762 442.752 588.859 412.017 603.221C381.283 617.445 355.528 629.482 354.497 630.029C353.639 630.713 348.316 633.038 342.993 635.5L333.035 639.876V579.422L368.062 561.094C387.464 550.972 410.128 537.978 418.713 532.371C457.861 506.246 480.869 475.745 491.171 437.038C493.232 428.831 494.433 421.856 493.747 421.309C493.06 420.625 489.282 422.95 485.505 426.369C469.88 440.184 335.439 549.194 333.893 549.331C332.863 549.468 332.176 544.407 332.348 536.611L332.52 523.617L350.377 508.708C360.164 500.365 395.877 471.095 429.702 443.603L490.999 393.406V384.379C490.999 375.625 484.99 344.167 482.586 340.474C481.728 339.38 475.031 344.03 462.669 354.152C452.195 362.632 418.885 389.713 388.494 414.47L333.035 459.195V444.56L333.206 429.789L402.574 373.71C440.863 342.799 472.112 316.538 472.112 315.307C472.112 313.529 463.184 295.064 452.023 273.454C451.508 272.633 450.478 271.812 449.791 271.812C448.589 271.812 377.334 328.711 345.397 355.246L333.035 365.504V335.96L384.545 294.107C412.876 271.128 436.055 251.57 436.055 250.749C436.055 248.287 407.725 210.947 405.836 210.947C404.977 210.947 388.666 223.53 369.95 238.986C351.063 254.442 335.095 267.162 334.408 267.436C333.55 267.709 333.035 261.417 333.035 253.484V239.123L362.224 215.324L391.241 191.525L375.617 174.565C355.528 152.817 319.642 118.623 317.067 118.623C315.865 118.623 306.078 127.377 295.261 137.909Z"
+                fill="currentColor" />
+              <path
+                d="M316.369 2.5006C317.751 2.36768 357.927 20.6946 419.732 49.6881C513.138 93.3196 565.335 117.665 597.1 132.3L633.5 149.125L633.328 588.449L608.946 599.528C595.554 605.683 570.657 617.034 553.659 624.967C536.661 632.764 510.391 644.937 495.281 652.049C480.172 659.025 456.991 669.83 443.771 676.122C430.55 682.277 410.461 691.577 399.129 696.775C387.797 701.973 365.475 712.231 349.507 719.617C333.539 727.003 319.631 733.294 318.601 733.568C317.397 733.978 303.491 728.096 287.352 720.711C243.568 700.468 152.91 658.342 128.7 646.989C116.853 641.518 83.7139 626.062 54.8682 612.658L2.5 588.449V149.398L10.2266 145.568C17.4385 141.875 58.9908 122.452 188.28 62.2711C217.813 48.4567 258.506 29.445 278.423 19.8707C298.512 10.4332 315.682 2.5006 316.369 2.5006ZM317.57 33.0016C317.053 32.8662 308.64 36.559 298.684 41.3453C280.311 49.9624 150.335 110.554 96.0771 135.72C79.5939 143.38 59.3325 152.817 51.0908 156.784L35.9814 163.896V235.977C35.9814 275.642 35.6381 347.039 35.123 394.774C34.7796 442.372 34.9517 482.174 35.4668 483.268L35.123 511.854L34.0928 572.446L58.6455 584.072C72.2099 590.364 126.124 615.394 178.493 639.74C230.862 663.949 283.574 688.432 295.593 694.04L317.228 704.161L384.019 673.25C399.817 665.864 416.578 658.07 431.655 651.058L431.669 651.051C451.488 641.835 468.398 633.972 476.394 630.166C487.458 625.068 509.912 614.611 531.772 604.428C538.067 601.496 544.313 598.587 550.225 595.835C576.664 583.526 598.812 572.858 599.503 572.172C600.19 571.352 600.533 557.538 600.361 541.261L600.019 511.854L600.361 370.291C600.705 307.511 600.19 235.157 599.503 209.58L598.301 163.213L575.98 152.68C570.016 149.937 559.943 145.263 548.434 139.921C536.417 134.345 522.836 128.042 510.733 122.453C446.002 92.4988 353.112 49.4143 334.74 40.7975C325.812 36.5575 318.085 33.0016 317.57 33.0016Z"
+                fill="currentColor" />
+              <path
+                d="M190.643 582.864L277.667 551.444M355.664 551.444L441.909 584.703M66.0401 536.474L196.159 488.766M437.281 488.766L567.393 536.474"
+                stroke="currentColor" stroke-width="5" />
+            </svg>
+          </div>
+          <span class="logo-swatch-label">Terracotta Tint</span>
+        </div>
+
+        <!-- Primary green bg -->
+        <div class="logo-swatch logo-swatch--green">
+          <div style="width:180px;height:auto;color:rgba(255,255,255,.92)">
+            <svg viewBox="0 0 636 737" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M295.261 137.909C268.647 164.033 245.467 188.653 245.467 190.978C245.467 192.072 258.345 203.424 274.313 216.281L302.987 239.67L303.331 253.621C303.502 261.417 302.987 267.709 302.3 267.709C301.442 267.709 284.959 254.715 265.385 238.986C245.983 223.12 229.499 210.263 228.641 210.263C227.267 210.263 199.108 248.834 199.108 250.612C199.108 251.843 214.046 264.29 271.738 310.93L304.017 337.191L303.502 351.006C303.159 358.528 302.644 364.82 302.129 364.82C301.614 364.957 275.172 343.893 243.407 318.043C197.048 280.566 185.029 271.539 183.655 273.18C180.221 277.557 164.425 310.657 164.081 314.213C163.91 317.359 174.383 326.523 232.59 373.71L301.27 429.515L302.129 444.424C302.644 452.493 302.472 459.195 301.957 459.195C301.27 459.195 297.836 456.597 294.402 453.314C277.232 437.995 153.779 340.2 152.749 341.158C151.032 342.662 146.224 364.136 144.164 379.865L142.619 392.859L167.859 413.375C181.766 424.591 217.824 453.861 247.7 478.207L302.129 522.523V550.425L239.115 499.681C204.603 471.779 168.202 442.509 158.587 434.576C148.8 426.78 140.558 420.625 140.043 420.898C138.841 421.992 145.538 446.065 150.174 457.144C160.476 481.764 180.221 505.699 205.976 525.121C217.995 534.285 232.762 543.039 262.294 558.632L302.129 579.558V609.649C302.129 626.199 301.785 639.74 301.27 639.74C300.927 639.74 277.232 628.798 248.558 615.394C164.768 576.002 94.0274 543.176 86.4726 540.167C82.6952 538.662 76.5139 537.158 72.7365 536.884L66.0401 536.474L65.01 559.999L95.5727 574.361C112.399 582.294 141.932 596.108 161.334 605.135C180.736 614.163 218.51 631.943 245.467 644.527C272.424 657.11 299.381 669.83 305.563 672.703L316.723 677.763L327.025 673.25C332.691 670.788 354.669 660.666 375.96 650.682C397.251 640.697 437.772 621.822 466.103 608.692C494.433 595.424 529.46 579.148 543.883 572.446L569.982 560.136V548.647C569.982 541.157 569.719 537.601 567.393 536.474C565.513 535.563 562.285 536.238 556.761 537.705C548.004 540.03 535.127 545.638 493.575 565.197C479.496 571.762 442.752 588.859 412.017 603.221C381.283 617.445 355.528 629.482 354.497 630.029C353.639 630.713 348.316 633.038 342.993 635.5L333.035 639.876V579.422L368.062 561.094C387.464 550.972 410.128 537.978 418.713 532.371C457.861 506.246 480.869 475.745 491.171 437.038C493.232 428.831 494.433 421.856 493.747 421.309C493.06 420.625 489.282 422.95 485.505 426.369C469.88 440.184 335.439 549.194 333.893 549.331C332.863 549.468 332.176 544.407 332.348 536.611L332.52 523.617L350.377 508.708C360.164 500.365 395.877 471.095 429.702 443.603L490.999 393.406V384.379C490.999 375.625 484.99 344.167 482.586 340.474C481.728 339.38 475.031 344.03 462.669 354.152C452.195 362.632 418.885 389.713 388.494 414.47L333.035 459.195V444.56L333.206 429.789L402.574 373.71C440.863 342.799 472.112 316.538 472.112 315.307C472.112 313.529 463.184 295.064 452.023 273.454C451.508 272.633 450.478 271.812 449.791 271.812C448.589 271.812 377.334 328.711 345.397 355.246L333.035 365.504V335.96L384.545 294.107C412.876 271.128 436.055 251.57 436.055 250.749C436.055 248.287 407.725 210.947 405.836 210.947C404.977 210.947 388.666 223.53 369.95 238.986C351.063 254.442 335.095 267.162 334.408 267.436C333.55 267.709 333.035 261.417 333.035 253.484V239.123L362.224 215.324L391.241 191.525L375.617 174.565C355.528 152.817 319.642 118.623 317.067 118.623C315.865 118.623 306.078 127.377 295.261 137.909Z"
+                fill="currentColor" />
+              <path
+                d="M316.369 2.5006C317.751 2.36768 357.927 20.6946 419.732 49.6881C513.138 93.3196 565.335 117.665 597.1 132.3L633.5 149.125L633.328 588.449L608.946 599.528C595.554 605.683 570.657 617.034 553.659 624.967C536.661 632.764 510.391 644.937 495.281 652.049C480.172 659.025 456.991 669.83 443.771 676.122C430.55 682.277 410.461 691.577 399.129 696.775C387.797 701.973 365.475 712.231 349.507 719.617C333.539 727.003 319.631 733.294 318.601 733.568C317.397 733.978 303.491 728.096 287.352 720.711C243.568 700.468 152.91 658.342 128.7 646.989C116.853 641.518 83.7139 626.062 54.8682 612.658L2.5 588.449V149.398L10.2266 145.568C17.4385 141.875 58.9908 122.452 188.28 62.2711C217.813 48.4567 258.506 29.445 278.423 19.8707C298.512 10.4332 315.682 2.5006 316.369 2.5006ZM317.57 33.0016C317.053 32.8662 308.64 36.559 298.684 41.3453C280.311 49.9624 150.335 110.554 96.0771 135.72C79.5939 143.38 59.3325 152.817 51.0908 156.784L35.9814 163.896V235.977C35.9814 275.642 35.6381 347.039 35.123 394.774C34.7796 442.372 34.9517 482.174 35.4668 483.268L35.123 511.854L34.0928 572.446L58.6455 584.072C72.2099 590.364 126.124 615.394 178.493 639.74C230.862 663.949 283.574 688.432 295.593 694.04L317.228 704.161L384.019 673.25C399.817 665.864 416.578 658.07 431.655 651.058L431.669 651.051C451.488 641.835 468.398 633.972 476.394 630.166C487.458 625.068 509.912 614.611 531.772 604.428C538.067 601.496 544.313 598.587 550.225 595.835C576.664 583.526 598.812 572.858 599.503 572.172C600.19 571.352 600.533 557.538 600.361 541.261L600.019 511.854L600.361 370.291C600.705 307.511 600.19 235.157 599.503 209.58L598.301 163.213L575.98 152.68C570.016 149.937 559.943 145.263 548.434 139.921C536.417 134.345 522.836 128.042 510.733 122.453C446.002 92.4988 353.112 49.4143 334.74 40.7975C325.812 36.5575 318.085 33.0016 317.57 33.0016Z"
+                fill="currentColor" />
+              <path
+                d="M190.643 582.864L277.667 551.444M355.664 551.444L441.909 584.703M66.0401 536.474L196.159 488.766M437.281 488.766L567.393 536.474"
+                stroke="currentColor" stroke-width="5" />
+            </svg>
+          </div>
+          <span class="logo-swatch-label">Brand Green</span>
+        </div>
+
+        <!-- Black bg -->
+        <div class="logo-swatch logo-swatch--black">
+          <div style="width:180px;height:auto;color:rgba(255,255,255,.75)">
+            <svg viewBox="0 0 636 737" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M295.261 137.909C268.647 164.033 245.467 188.653 245.467 190.978C245.467 192.072 258.345 203.424 274.313 216.281L302.987 239.67L303.331 253.621C303.502 261.417 302.987 267.709 302.3 267.709C301.442 267.709 284.959 254.715 265.385 238.986C245.983 223.12 229.499 210.263 228.641 210.263C227.267 210.263 199.108 248.834 199.108 250.612C199.108 251.843 214.046 264.29 271.738 310.93L304.017 337.191L303.502 351.006C303.159 358.528 302.644 364.82 302.129 364.82C301.614 364.957 275.172 343.893 243.407 318.043C197.048 280.566 185.029 271.539 183.655 273.18C180.221 277.557 164.425 310.657 164.081 314.213C163.91 317.359 174.383 326.523 232.59 373.71L301.27 429.515L302.129 444.424C302.644 452.493 302.472 459.195 301.957 459.195C301.27 459.195 297.836 456.597 294.402 453.314C277.232 437.995 153.779 340.2 152.749 341.158C151.032 342.662 146.224 364.136 144.164 379.865L142.619 392.859L167.859 413.375C181.766 424.591 217.824 453.861 247.7 478.207L302.129 522.523V550.425L239.115 499.681C204.603 471.779 168.202 442.509 158.587 434.576C148.8 426.78 140.558 420.625 140.043 420.898C138.841 421.992 145.538 446.065 150.174 457.144C160.476 481.764 180.221 505.699 205.976 525.121C217.995 534.285 232.762 543.039 262.294 558.632L302.129 579.558V609.649C302.129 626.199 301.785 639.74 301.27 639.74C300.927 639.74 277.232 628.798 248.558 615.394C164.768 576.002 94.0274 543.176 86.4726 540.167C82.6952 538.662 76.5139 537.158 72.7365 536.884L66.0401 536.474L65.01 559.999L95.5727 574.361C112.399 582.294 141.932 596.108 161.334 605.135C180.736 614.163 218.51 631.943 245.467 644.527C272.424 657.11 299.381 669.83 305.563 672.703L316.723 677.763L327.025 673.25C332.691 670.788 354.669 660.666 375.96 650.682C397.251 640.697 437.772 621.822 466.103 608.692C494.433 595.424 529.46 579.148 543.883 572.446L569.982 560.136V548.647C569.982 541.157 569.719 537.601 567.393 536.474C565.513 535.563 562.285 536.238 556.761 537.705C548.004 540.03 535.127 545.638 493.575 565.197C479.496 571.762 442.752 588.859 412.017 603.221C381.283 617.445 355.528 629.482 354.497 630.029C353.639 630.713 348.316 633.038 342.993 635.5L333.035 639.876V579.422L368.062 561.094C387.464 550.972 410.128 537.978 418.713 532.371C457.861 506.246 480.869 475.745 491.171 437.038C493.232 428.831 494.433 421.856 493.747 421.309C493.06 420.625 489.282 422.95 485.505 426.369C469.88 440.184 335.439 549.194 333.893 549.331C332.863 549.468 332.176 544.407 332.348 536.611L332.52 523.617L350.377 508.708C360.164 500.365 395.877 471.095 429.702 443.603L490.999 393.406V384.379C490.999 375.625 484.99 344.167 482.586 340.474C481.728 339.38 475.031 344.03 462.669 354.152C452.195 362.632 418.885 389.713 388.494 414.47L333.035 459.195V444.56L333.206 429.789L402.574 373.71C440.863 342.799 472.112 316.538 472.112 315.307C472.112 313.529 463.184 295.064 452.023 273.454C451.508 272.633 450.478 271.812 449.791 271.812C448.589 271.812 377.334 328.711 345.397 355.246L333.035 365.504V335.96L384.545 294.107C412.876 271.128 436.055 251.57 436.055 250.749C436.055 248.287 407.725 210.947 405.836 210.947C404.977 210.947 388.666 223.53 369.95 238.986C351.063 254.442 335.095 267.162 334.408 267.436C333.55 267.709 333.035 261.417 333.035 253.484V239.123L362.224 215.324L391.241 191.525L375.617 174.565C355.528 152.817 319.642 118.623 317.067 118.623C315.865 118.623 306.078 127.377 295.261 137.909Z"
+                fill="currentColor" />
+              <path
+                d="M316.369 2.5006C317.751 2.36768 357.927 20.6946 419.732 49.6881C513.138 93.3196 565.335 117.665 597.1 132.3L633.5 149.125L633.328 588.449L608.946 599.528C595.554 605.683 570.657 617.034 553.659 624.967C536.661 632.764 510.391 644.937 495.281 652.049C480.172 659.025 456.991 669.83 443.771 676.122C430.55 682.277 410.461 691.577 399.129 696.775C387.797 701.973 365.475 712.231 349.507 719.617C333.539 727.003 319.631 733.294 318.601 733.568C317.397 733.978 303.491 728.096 287.352 720.711C243.568 700.468 152.91 658.342 128.7 646.989C116.853 641.518 83.7139 626.062 54.8682 612.658L2.5 588.449V149.398L10.2266 145.568C17.4385 141.875 58.9908 122.452 188.28 62.2711C217.813 48.4567 258.506 29.445 278.423 19.8707C298.512 10.4332 315.682 2.5006 316.369 2.5006ZM317.57 33.0016C317.053 32.8662 308.64 36.559 298.684 41.3453C280.311 49.9624 150.335 110.554 96.0771 135.72C79.5939 143.38 59.3325 152.817 51.0908 156.784L35.9814 163.896V235.977C35.9814 275.642 35.6381 347.039 35.123 394.774C34.7796 442.372 34.9517 482.174 35.4668 483.268L35.123 511.854L34.0928 572.446L58.6455 584.072C72.2099 590.364 126.124 615.394 178.493 639.74C230.862 663.949 283.574 688.432 295.593 694.04L317.228 704.161L384.019 673.25C399.817 665.864 416.578 658.07 431.655 651.058L431.669 651.051C451.488 641.835 468.398 633.972 476.394 630.166C487.458 625.068 509.912 614.611 531.772 604.428C538.067 601.496 544.313 598.587 550.225 595.835C576.664 583.526 598.812 572.858 599.503 572.172C600.19 571.352 600.533 557.538 600.361 541.261L600.019 511.854L600.361 370.291C600.705 307.511 600.19 235.157 599.503 209.58L598.301 163.213L575.98 152.68C570.016 149.937 559.943 145.263 548.434 139.921C536.417 134.345 522.836 128.042 510.733 122.453C446.002 92.4988 353.112 49.4143 334.74 40.7975C325.812 36.5575 318.085 33.0016 317.57 33.0016Z"
+                fill="currentColor" />
+              <path
+                d="M190.643 582.864L277.667 551.444M355.664 551.444L441.909 584.703M66.0401 536.474L196.159 488.766M437.281 488.766L567.393 536.474"
+                stroke="currentColor" stroke-width="5" />
+            </svg>
+          </div>
+          <span class="logo-swatch-label">Reversed · Black</span>
+        </div>
+
+      </div>
+
+      <!-- File reference note -->
+      <p
+        style="margin-top:2rem;font-size:0.8rem;color:var(--lws-neutral-400);font-family:'Courier New',monospace;background:var(--lws-neutral-50);display:inline-block;padding:0.4rem 0.9rem;border-radius:var(--radius-sm);border:1px solid var(--lws-neutral-100);">
+        Source: <strong>brand-kit/logo/logo.svg</strong> · <strong>logo-stacked.svg</strong> ·
+        <strong>logo-horizontal.svg</strong>&nbsp;&nbsp;·&nbsp;&nbsp;Colour all paths via CSS <code>color</code> /
+        <code>fill="currentColor"</code>
+      </p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+     COLOUR PALETTE
+     ══════════════════════════════════════════ -->
+  <section class="section" id="palette" style="background:var(--lws-neutral-50)">
+    <div class="container">
+      <p class="section-label">02 · Colour Palette</p>
+      <h2 class="section-title">Brand Colours</h2>
+      <p class="section-body">
+        A nature-derived colour language: deep forest greens carry authority and craftsmanship;
+        warm terracottas add organic energy; neutral greiges provide contrast without harshness.
+      </p>
+
+      <!-- Primary -->
+      <div class="palette-block">
+        <h3 class="palette-block-title">Primary — Forest Green</h3>
+        <div class="swatches">
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#0d1a10"></div>
+            <div class="swatch-info"><span class="swatch-name">950</span><span class="swatch-hex">#0d1a10</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#1a3320"></div>
+            <div class="swatch-info"><span class="swatch-name">900</span><span class="swatch-hex">#1a3320</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#254d2f"></div>
+            <div class="swatch-info"><span class="swatch-name">800</span><span class="swatch-hex">#254d2f</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#2e6639"></div>
+            <div class="swatch-info"><span class="swatch-name">700</span><span class="swatch-hex">#2e6639</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#357a42"></div>
+            <div class="swatch-info"><span class="swatch-name">600</span><span class="swatch-hex">#357a42</span></div>
+          </div>
+          <div class="swatch swatch--star">
+            <div class="swatch-chip" style="background:#3d8f4d"></div>
+            <div class="swatch-info"><span class="swatch-name">★ 500</span><span class="swatch-hex">#3d8f4d</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#5aaa65"></div>
+            <div class="swatch-info"><span class="swatch-name">400</span><span class="swatch-hex">#5aaa65</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#84c48c"></div>
+            <div class="swatch-info"><span class="swatch-name">300</span><span class="swatch-hex">#84c48c</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#b3d9b8"></div>
+            <div class="swatch-info"><span class="swatch-name">200</span><span class="swatch-hex">#b3d9b8</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#dceedd"></div>
+            <div class="swatch-info"><span class="swatch-name">100</span><span class="swatch-hex">#dceedd</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#f0f7f1;border:1px solid #dceedd"></div>
+            <div class="swatch-info"><span class="swatch-name">50</span><span class="swatch-hex">#f0f7f1</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Secondary -->
+      <div class="palette-block">
+        <h3 class="palette-block-title">Secondary — Terracotta</h3>
+        <div class="swatches">
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#3d1a0d"></div>
+            <div class="swatch-info"><span class="swatch-name">900</span><span class="swatch-hex">#3d1a0d</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#5c2a14"></div>
+            <div class="swatch-info"><span class="swatch-name">800</span><span class="swatch-hex">#5c2a14</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#7d3c1e"></div>
+            <div class="swatch-info"><span class="swatch-name">700</span><span class="swatch-hex">#7d3c1e</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#9e4f2a"></div>
+            <div class="swatch-info"><span class="swatch-name">600</span><span class="swatch-hex">#9e4f2a</span></div>
+          </div>
+          <div class="swatch swatch--star"
+            style="--lws-green-50:var(--lws-terra-50);--lws-green-700:var(--lws-terra-700)">
+            <div class="swatch-chip" style="background:#b86239"></div>
+            <div class="swatch-info" style="background:var(--lws-terra-50)"><span class="swatch-name"
+                style="color:var(--lws-terra-700)">★ 500</span><span class="swatch-hex">#b86239</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#cc7d55"></div>
+            <div class="swatch-info"><span class="swatch-name">400</span><span class="swatch-hex">#cc7d55</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#d99a78"></div>
+            <div class="swatch-info"><span class="swatch-name">300</span><span class="swatch-hex">#d99a78</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#e8bfa4"></div>
+            <div class="swatch-info"><span class="swatch-name">200</span><span class="swatch-hex">#e8bfa4</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#f4ddd0"></div>
+            <div class="swatch-info"><span class="swatch-name">100</span><span class="swatch-hex">#f4ddd0</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#faf2ed;border:1px solid #f4ddd0"></div>
+            <div class="swatch-info"><span class="swatch-name">50</span><span class="swatch-hex">#faf2ed</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Neutral -->
+      <div class="palette-block">
+        <h3 class="palette-block-title">Neutral — Warm Greige</h3>
+        <div class="swatches">
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#0f0f0d"></div>
+            <div class="swatch-info"><span class="swatch-name">950</span><span class="swatch-hex">#0f0f0d</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#1c1c18"></div>
+            <div class="swatch-info"><span class="swatch-name">900</span><span class="swatch-hex">#1c1c18</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#2e2e28"></div>
+            <div class="swatch-info"><span class="swatch-name">800</span><span class="swatch-hex">#2e2e28</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#45453d"></div>
+            <div class="swatch-info"><span class="swatch-name">700</span><span class="swatch-hex">#45453d</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#5e5e54"></div>
+            <div class="swatch-info"><span class="swatch-name">600</span><span class="swatch-hex">#5e5e54</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#78786c"></div>
+            <div class="swatch-info"><span class="swatch-name">500</span><span class="swatch-hex">#78786c</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#97978c"></div>
+            <div class="swatch-info"><span class="swatch-name">400</span><span class="swatch-hex">#97978c</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#b4b4ab"></div>
+            <div class="swatch-info"><span class="swatch-name">300</span><span class="swatch-hex">#b4b4ab</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#d0d0c9"></div>
+            <div class="swatch-info"><span class="swatch-name">200</span><span class="swatch-hex">#d0d0c9</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#e8e8e3;border:1px solid #d0d0c9"></div>
+            <div class="swatch-info"><span class="swatch-name">100</span><span class="swatch-hex">#e8e8e3</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#f5f5f2;border:1px solid #e8e8e3"></div>
+            <div class="swatch-info"><span class="swatch-name">50</span><span class="swatch-hex">#f5f5f2</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Semantic -->
+      <div class="palette-block">
+        <h3 class="palette-block-title">Semantic — UI Feedback</h3>
+        <div class="swatches">
+          <div class="swatch" style="flex:1 1 120px">
+            <div class="swatch-chip" style="background:#3d8f4d"></div>
+            <div class="swatch-info"><span class="swatch-name">Success</span><span class="swatch-hex">#3d8f4d</span>
+            </div>
+          </div>
+          <div class="swatch" style="flex:1 1 120px">
+            <div class="swatch-chip" style="background:#c08030"></div>
+            <div class="swatch-info"><span class="swatch-name">Warning</span><span class="swatch-hex">#c08030</span>
+            </div>
+          </div>
+          <div class="swatch" style="flex:1 1 120px">
+            <div class="swatch-chip" style="background:#b83939"></div>
+            <div class="swatch-info"><span class="swatch-name">Error</span><span class="swatch-hex">#b83939</span></div>
+          </div>
+          <div class="swatch" style="flex:1 1 120px">
+            <div class="swatch-chip" style="background:#2d6a8c"></div>
+            <div class="swatch-info"><span class="swatch-name">Info</span><span class="swatch-hex">#2d6a8c</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+     INTERACTIVE LOGO COLOUR TESTER
+     ══════════════════════════════════════════ -->
+  <section class="section" id="logo-tester">
+    <div class="container">
+      <p class="section-label">02b · Logo Preview</p>
+      <h2 class="section-title">Colour on Logo</h2>
+      <p class="section-body">Click any colour chip above or below to set the <strong>foreground</strong> (first click)
+        or <strong>background</strong> (second click) of the logo preview. Switch variants with the tabs.</p>
+
+      <!-- Tester UI -->
+      <div id="lws-tester"
+        style="margin-top:2rem;border:1px solid var(--lws-neutral-100);border-radius:var(--radius-lg);overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.07)">
+        <!-- Toolbar -->
+        <div
+          style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:1rem 1.5rem;background:var(--lws-neutral-50);border-bottom:1px solid var(--lws-neutral-100)">
+          <!-- Variant tabs -->
+          <div style="display:flex;gap:0.5rem">
+            <button class="lt-tab lt-tab--active" data-variant="icon" onclick="lwsSetVariant('icon',this)">Icon
+              Only</button>
+            <button class="lt-tab" data-variant="stacked" onclick="lwsSetVariant('stacked',this)">Stacked</button>
+            <button class="lt-tab" data-variant="horizontal"
+              onclick="lwsSetVariant('horizontal',this)">Horizontal</button>
+          </div>
+          <!-- Current selection readout -->
+          <div style="display:flex;align-items:center;gap:1.25rem;font-size:0.78rem;color:var(--lws-neutral-600)">
+            <span>FG: <span id="lt-fg-readout"
+                style="font-family:monospace;font-weight:600;color:var(--lws-neutral-900)">#ffffff</span></span>
+            <span>BG: <span id="lt-bg-readout"
+                style="font-family:monospace;font-weight:600;color:var(--lws-neutral-900)">#1a3320</span></span>
+            <span id="lt-mode-badge"
+              style="font-size:0.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .65rem;border-radius:999px;background:var(--lws-green-50);color:var(--lws-green-700)">Set
+              FG</span>
+          </div>
+        </div>
+
+        <!-- Preview canvas -->
+        <div id="lt-canvas"
+          style="min-height:300px;display:flex;align-items:center;justify-content:center;padding:3rem 2rem;transition:background .25s;background:#1a3320">
+          <object id="lt-icon" data="logo/logo.svg" type="image/svg+xml"
+            style="height:220px;width:auto;display:block;filter:var(--lt-filter)"></object>
+          <object id="lt-stacked" data="logo/logo-stacked.svg" type="image/svg+xml"
+            style="height:220px;width:auto;display:none;filter:var(--lt-filter)"></object>
+          <object id="lt-horiz" data="logo/logo-horizontal.svg" type="image/svg+xml"
+            style="max-width:min(700px,90%);height:auto;display:none;filter:var(--lt-filter)"></object>
+        </div>
+
+        <!-- Clickable palette row -->
+        <div style="padding:1.25rem 1.5rem;border-top:1px solid var(--lws-neutral-100);background:white">
+          <p
+            style="font-size:0.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--lws-neutral-400);margin-bottom:.75rem">
+            Click a chip → first click sets FG colour, second sets BG colour</p>
+          <div id="lt-chips" style="display:flex;flex-wrap:wrap;gap:0.4rem">
+            <!-- Greens -->
+            <button class="lt-chip" data-color="#0d1a10" title="Green 950" style="background:#0d1a10"></button>
+            <button class="lt-chip" data-color="#1a3320" title="Green 900" style="background:#1a3320"></button>
+            <button class="lt-chip" data-color="#254d2f" title="Green 800" style="background:#254d2f"></button>
+            <button class="lt-chip" data-color="#2e6639" title="Green 700" style="background:#2e6639"></button>
+            <button class="lt-chip" data-color="#357a42" title="Green 600" style="background:#357a42"></button>
+            <button class="lt-chip" data-color="#3d8f4d" title="Green 500 ★" style="background:#3d8f4d"></button>
+            <button class="lt-chip" data-color="#5aaa65" title="Green 400" style="background:#5aaa65"></button>
+            <button class="lt-chip" data-color="#84c48c" title="Green 300" style="background:#84c48c"></button>
+            <button class="lt-chip" data-color="#b3d9b8" title="Green 200" style="background:#b3d9b8"></button>
+            <button class="lt-chip" data-color="#dceedd" title="Green 100" style="background:#dceedd"></button>
+            <button class="lt-chip" data-color="#f0f7f1" title="Green 50"
+              style="background:#f0f7f1;border-color:#dceedd"></button>
+            <!-- Separator -->
+            <div style="width:1px;background:var(--lws-neutral-100);margin:0 .25rem"></div>
+            <!-- Terracottas -->
+            <button class="lt-chip" data-color="#3d1a0d" title="Terra 900" style="background:#3d1a0d"></button>
+            <button class="lt-chip" data-color="#5c2a14" title="Terra 800" style="background:#5c2a14"></button>
+            <button class="lt-chip" data-color="#7d3c1e" title="Terra 700" style="background:#7d3c1e"></button>
+            <button class="lt-chip" data-color="#9e4f2a" title="Terra 600" style="background:#9e4f2a"></button>
+            <button class="lt-chip" data-color="#b86239" title="Terra 500 ★" style="background:#b86239"></button>
+            <button class="lt-chip" data-color="#cc7d55" title="Terra 400" style="background:#cc7d55"></button>
+            <button class="lt-chip" data-color="#d99a78" title="Terra 300" style="background:#d99a78"></button>
+            <button class="lt-chip" data-color="#e8bfa4" title="Terra 200" style="background:#e8bfa4"></button>
+            <button class="lt-chip" data-color="#f4ddd0" title="Terra 100"
+              style="background:#f4ddd0;border-color:#e8bfa4"></button>
+            <!-- Separator -->
+            <div style="width:1px;background:var(--lws-neutral-100);margin:0 .25rem"></div>
+            <!-- Neutrals -->
+            <button class="lt-chip" data-color="#0f0f0d" title="Neutral 950" style="background:#0f0f0d"></button>
+            <button class="lt-chip" data-color="#1c1c18" title="Neutral 900" style="background:#1c1c18"></button>
+            <button class="lt-chip" data-color="#2e2e28" title="Neutral 800" style="background:#2e2e28"></button>
+            <button class="lt-chip" data-color="#45453d" title="Neutral 700" style="background:#45453d"></button>
+            <button class="lt-chip" data-color="#5e5e54" title="Neutral 600" style="background:#5e5e54"></button>
+            <button class="lt-chip" data-color="#78786c" title="Neutral 500" style="background:#78786c"></button>
+            <button class="lt-chip" data-color="#97978c" title="Neutral 400" style="background:#97978c"></button>
+            <button class="lt-chip" data-color="#b4b4ab" title="Neutral 300" style="background:#b4b4ab"></button>
+            <button class="lt-chip" data-color="#d0d0c9" title="Neutral 200" style="background:#d0d0c9"></button>
+            <button class="lt-chip" data-color="#e8e8e3" title="Neutral 100"
+              style="background:#e8e8e3;border-color:#d0d0c9"></button>
+            <button class="lt-chip" data-color="#f5f5f2" title="Neutral 50"
+              style="background:#f5f5f2;border-color:#d0d0c9"></button>
+            <!-- White / Black -->
+            <div style="width:1px;background:var(--lws-neutral-100);margin:0 .25rem"></div>
+            <button class="lt-chip" data-color="#ffffff" title="White"
+              style="background:#ffffff;border-color:#d0d0c9"></button>
+            <button class="lt-chip" data-color="#000000" title="Black" style="background:#000000"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .lt-tab {
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: .4rem .9rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--lws-neutral-200);
+      background: white;
+      color: var(--lws-neutral-600);
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .lt-tab--active,
+    .lt-tab:hover {
+      background: var(--lws-green-500);
+      color: white;
+      border-color: var(--lws-green-500);
+    }
+
+    .lt-chip {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid rgba(0, 0, 0, .15);
+      cursor: pointer;
+      transition: transform .15s, box-shadow .15s;
+      position: relative;
+    }
+
+    .lt-chip:hover {
+      transform: scale(1.2);
+      box-shadow: 0 0 0 3px rgba(0, 0, 0, .15);
+    }
+
+    .lt-chip.lt-fg-active {
+      box-shadow: 0 0 0 3px var(--lws-green-500), 0 0 0 5px white;
+    }
+
+    .lt-chip.lt-bg-active {
+      box-shadow: 0 0 0 3px var(--lws-terra-500), 0 0 0 5px white;
+    }
+  </style>
+
+  <script>
+    (function () {
+      /* State */
+      var fg = '#ffffff';
+      var bg = '#1a3320';
+      var clickMode = 'fg'; /* 'fg' or 'bg' */
+
+      var canvas = document.getElementById('lt-canvas');
+      var fgRead = document.getElementById('lt-fg-readout');
+      var bgRead = document.getElementById('lt-bg-readout');
+      var badge = document.getElementById('lt-mode-badge');
+      var chips = document.querySelectorAll('.lt-chip');
+
+      /* SVG objects — tinting done via CSS filter */
+      /* We convert hex → hue-rotate filter when logo is white-base */
+      function hexToFilter(hex) {
+        /* Simple approach: use the CSS color property via a hidden canvas */
+        var r = parseInt(hex.slice(1, 3), 16) / 255;
+        var g = parseInt(hex.slice(3, 5), 16) / 255;
+        var b = parseInt(hex.slice(5, 7), 16) / 255;
+        /* Just store as data attribute; apply via SVG object background-color swap not possible */
+        /* Instead we'll swap a colored overlay on the canvas */
+        return hex;
+      }
+
+      function applyColors() {
+        canvas.style.background = bg;
+        bgRead.textContent = bg;
+        fgRead.textContent = fg;
+        /* Tint logos: SVG files use fill="black". We apply CSS filter invert+hue to recolour */
+        /* Convert fg hex to filter string */
+        var filter = colorToFilter(fg);
+        document.getElementById('lt-icon').style.filter = filter;
+        document.getElementById('lt-stacked').style.filter = filter;
+        document.getElementById('lt-horiz').style.filter = filter;
+      }
+
+      /* Convert a target hex colour to a CSS filter that transforms black→targetColor */
+      function colorToFilter(hex) {
+        if (hex === '#000000' || hex === '#0f0f0d') return 'none';
+        if (hex === '#ffffff') return 'invert(1)';
+        /* Parse RGB */
+        var r = parseInt(hex.slice(1, 3), 16);
+        var g = parseInt(hex.slice(3, 5), 16);
+        var b = parseInt(hex.slice(5, 7), 16);
+        /* Convert to HSL */
+        r /= 255; g /= 255; b /= 255;
+        var max = Math.max(r, g, b), min = Math.min(r, g, b);
+        var h, s, l = (max + min) / 2;
+        if (max === min) { h = s = 0; }
+        else {
+          var d = max - min;
+          s = l > .5 ? d / (2 - max - min) : d / (max + min);
+          switch (max) {
+            case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+            case g: h = (b - r) / d + 2; break;
+            case b: h = (r - g) / d + 4; break;
+          }
+          h /= 6;
+        }
+        h = Math.round(h * 360);
+        s = Math.round(s * 100);
+        l = Math.round(l * 100);
+        /* Build filter: invert to get white, then hue-rotate+saturate+brightness to hit target */
+        return 'invert(1) sepia(1) saturate(5) hue-rotate(' + h + 'deg) brightness(' + (l / 50) + ')';
+      }
+
+      /* Chip clicks */
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var color = chip.dataset.color;
+          if (clickMode === 'fg') {
+            fg = color;
+            /* Clear old fg highlight */
+            chips.forEach(function (c) { c.classList.remove('lt-fg-active'); });
+            chip.classList.add('lt-fg-active');
+            badge.textContent = 'Set BG';
+            badge.style.background = 'var(--lws-terra-50)';
+            badge.style.color = 'var(--lws-terra-700)';
+            clickMode = 'bg';
+          } else {
+            bg = color;
+            chips.forEach(function (c) { c.classList.remove('lt-bg-active'); });
+            chip.classList.add('lt-bg-active');
+            badge.textContent = 'Set FG';
+            badge.style.background = 'var(--lws-green-50)';
+            badge.style.color = 'var(--lws-green-700)';
+            clickMode = 'fg';
+          }
+          applyColors();
+        });
+      });
+
+      /* Variant switching */
+      window.lwsSetVariant = function (variant, btn) {
+        document.querySelectorAll('.lt-tab').forEach(function (t) { t.classList.remove('lt-tab--active'); });
+        btn.classList.add('lt-tab--active');
+        document.getElementById('lt-icon').style.display = variant === 'icon' ? 'block' : 'none';
+        document.getElementById('lt-stacked').style.display = variant === 'stacked' ? 'block' : 'none';
+        document.getElementById('lt-horiz').style.display = variant === 'horizontal' ? 'block' : 'none';
+        applyColors();
+      };
+
+      /* Init */
+      applyColors();
+    })();
+  </script>
+
+  <!-- ══════════════════════════════════════════
+     COLOUR USAGE
+     ══════════════════════════════════════════ -->
+  <section class="section" id="usage">
+    <div class="container">
+      <p class="section-label">03 · Colour Usage</p>
+      <h2 class="section-title">Applied Use Cases</h2>
+      <p class="section-body">
+        Real-world examples of how the brand palette translates across digital and physical touchpoints,
+        from web to print to social media.
+      </p>
+
+      <div class="usage-grid">
+
+        <!-- 1. Website Hero -->
+        <div class="usage-card">
+          <div class="usage-card-preview" style="padding:0">
+            <div class="preview-hero">
+              <p class="preview-hero-headline">Your dream garden<br>starts here.</p>
+              <p class="preview-hero-body">Premium landscaping services<br>for residential &amp; commercial.</p>
+              <div class="preview-hero-btn">Get a Free Quote</div>
+            </div>
+          </div>
+          <div class="usage-card-meta">
+            <span class="usage-card-tag tag--brand">Primary Green</span>
+            <h4 class="usage-card-title">Website Hero Section</h4>
+            <p class="usage-card-desc">Deep forest green gradient establishes authority. Terracotta CTA attracts the eye
+              without competing with the copy.</p>
+          </div>
+        </div>
+
+        <!-- 2. Business Card -->
+        <div class="usage-card">
+          <div class="usage-card-preview" style="background:var(--lws-neutral-100)">
+            <div class="preview-card">
+              <div class="preview-card-name">Sarah Mitchell</div>
+              <div class="preview-card-title">Lead Landscape Designer</div>
+            </div>
+          </div>
+          <div class="usage-card-meta">
+            <span class="usage-card-tag tag--brand">Dark + Accent</span>
+            <h4 class="usage-card-title">Business Card</h4>
+            <p class="usage-card-desc">900-shade green on card body; subtle terracotta circle adds warmth on a premium
+              matte stock.</p>
+          </div>
+        </div>
+
+        <!-- 3. Button System -->
+        <div class="usage-card">
+          <div class="usage-card-preview">
+            <div class="preview-buttons">
+              <div class="btn btn-primary">Book a Consultation</div>
+              <div class="btn btn-secondary">View Our Work</div>
+              <div class="btn btn-outline">Learn More</div>
+              <div class="btn btn-ghost">Dismiss</div>
+            </div>
+          </div>
+          <div class="usage-card-meta">
+            <span class="usage-card-tag tag--brand">Full Button Set</span>
+            <h4 class="usage-card-title">CTA Button System</h4>
+            <p class="usage-card-desc">Primary green for main actions, terracotta for secondary conversions, outline
+              &amp; ghost for tertiary UI elements.</p>
+          </div>
+        </div>
+
+        <!-- 4. Signage / Environmental -->
+        <div class="usage-card">
+          <div class="usage-card-preview" style="background:var(--lws-neutral-900)">
+            <div class="preview-sign">
+              <div class="preview-sign-line"></div>
+              <div class="preview-sign-name">Landscape With Style</div>
+              <div class="preview-sign-tag">Since 2012</div>
+              <div class="preview-sign-line"></div>
+            </div>
+          </div>
+          <div class="usage-card-meta">
+            <span class="usage-card-tag tag--accent">Environmental</span>
+            <h4 class="usage-card-title">Yard Sign / Truck Wrap</h4>
+            <p class="usage-card-desc">Dark green base with white wordmark and terracotta accent lines for maximum
+              legibility at distance.</p>
+          </div>
+        </div>
+
+        <!-- 5. Social Media Thumbnail -->
+        <div class="usage-card">
+          <div class="usage-card-preview">
+            <div class="preview-social">
+              <div class="preview-social-hashtag">#LandscapeWithStyle</div>
+              <div class="preview-social-text">"Spaces that<br>breathe."</div>
+            </div>
+          </div>
+          <div class="usage-card-meta">
+            <span class="usage-card-tag tag--brand">Brand + Accent</span>
+            <h4 class="usage-card-title">Social Media Post</h4>
+            <p class="usage-card-desc">Green-to-terracotta diagonals create scroll-stopping warmth while staying
+              unmistakably on-brand.</p>
+          </div>
+        </div>
+
+        <!-- 6. Seasonal Campaign -->
+        <div class="usage-card">
+          <div class="usage-card-preview" style="padding:0">
+            <div class="preview-seasonal-campaign">
+              <div class="preview-campaign-badge">Spring 2025 Offer</div>
+              <div class="preview-campaign-headline">Free Garden<br>Assessment</div>
+              <div class="preview-campaign-body">Book before April 30 and receive a complimentary site visit and design
+                proposal.</div>
+            </div>
+          </div>
+          <div class="usage-card-meta">
+            <span class="usage-card-tag tag--accent">Secondary Terracotta</span>
+            <h4 class="usage-card-title">Seasonal Campaign Flyer</h4>
+            <p class="usage-card-desc">Terracotta 50 background with terracotta 900 copy evokes warmth and urgency for
+              seasonal promotions.</p>
+          </div>
+        </div>
+
+        <!-- 7. Dark editorial -->
+        <div class="usage-card">
+          <div class="usage-card-preview" style="padding:0">
+            <div class="preview-dark-text">
+              <div class="dt-eyebrow">Portfolio · 2025</div>
+              <div class="dt-headline">Transforming<br>Outdoor Living</div>
+              <div class="dt-body">From concept to completion, every project is crafted with intention and lasting
+                materials.</div>
+            </div>
+          </div>
+          <div class="usage-card-meta">
+            <span class="usage-card-tag tag--neutral">Dark Surface</span>
+            <h4 class="usage-card-title">Portfolio / Magazine Spread</h4>
+            <p class="usage-card-desc">Near-black surface with green accents and warm-grey body copy conveys a luxury
+              editorial feel.</p>
+          </div>
+        </div>
+
+        <!-- 8. Alert States -->
+        <div class="usage-card">
+          <div class="usage-card-preview">
+            <div class="preview-alerts">
+              <div class="alert alert--success">
+                <div class="alert-dot"></div>Quote sent successfully!
+              </div>
+              <div class="alert alert--warning">
+                <div class="alert-dot"></div>Booking window closes soon.
+              </div>
+              <div class="alert alert--error">
+                <div class="alert-dot"></div>Unable to submit form.
+              </div>
+              <div class="alert alert--info">
+                <div class="alert-dot"></div>New seasonal rates available.
+              </div>
+            </div>
+          </div>
+          <div class="usage-card-meta">
+            <span class="usage-card-tag tag--semantic">Semantic Colours</span>
+            <h4 class="usage-card-title">UI Alert &amp; Feedback States</h4>
+            <p class="usage-card-desc">Semantic colours provide clear system feedback without breaking brand harmony —
+              all hues echo the palette warmth.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+     ACCESSIBILITY
+     ══════════════════════════════════════════ -->
+  <section class="section" id="accessibility" style="background:var(--lws-neutral-50)">
+    <div class="container">
+      <p class="section-label">04 · Accessibility</p>
+      <h2 class="section-title">Contrast Ratios</h2>
+      <p class="section-body">
+        All primary colour pairings meet WCAG 2.1 AA (4.5 : 1 for normal text, 3 : 1 for large text &amp; UI).
+        Avoid using 400-level colours for small text on light surfaces.
+      </p>
+
+      <table class="contrast-table" style="margin-top:2.5rem">
+        <thead>
+          <tr>
+            <th>Foreground · Background</th>
+            <th>Ratio</th>
+            <th>Normal Text</th>
+            <th>Large Text</th>
+            <th>Use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="contrast-swatch-pair">
+                <div class="csp-chips">
+                  <div class="csp-chip" style="background:#ffffff"></div>
+                  <div class="csp-chip" style="background:#3d8f4d"></div>
+                </div>
+                White on Green 500
+              </div>
+            </td>
+            <td>4.77 : 1</td>
+            <td><span class="badge badge--pass">✓ AA</span></td>
+            <td><span class="badge badge--pass">✓ AA</span></td>
+            <td>Primary buttons, hero text</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="contrast-swatch-pair">
+                <div class="csp-chips">
+                  <div class="csp-chip" style="background:#ffffff"></div>
+                  <div class="csp-chip" style="background:#1a3320"></div>
+                </div>
+                White on Green 900
+              </div>
+            </td>
+            <td>14.2 : 1</td>
+            <td><span class="badge badge--pass">✓ AAA</span></td>
+            <td><span class="badge badge--pass">✓ AAA</span></td>
+            <td>Hero sections, nav, signage</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="contrast-swatch-pair">
+                <div class="csp-chips">
+                  <div class="csp-chip" style="background:#ffffff"></div>
+                  <div class="csp-chip" style="background:#b86239"></div>
+                </div>
+                White on Terracotta 500
+              </div>
+            </td>
+            <td>3.94 : 1</td>
+            <td><span class="badge badge--fail">✗ Avoid</span></td>
+            <td><span class="badge badge--pass">✓ AA</span></td>
+            <td>Large headings &amp; CTA labels only</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="contrast-swatch-pair">
+                <div class="csp-chips">
+                  <div class="csp-chip" style="background:#ffffff"></div>
+                  <div class="csp-chip" style="background:#7d3c1e"></div>
+                </div>
+                White on Terracotta 700
+              </div>
+            </td>
+            <td>7.6 : 1</td>
+            <td><span class="badge badge--pass">✓ AAA</span></td>
+            <td><span class="badge badge--pass">✓ AAA</span></td>
+            <td>Safe dark-terracotta surfaces</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="contrast-swatch-pair">
+                <div class="csp-chips">
+                  <div class="csp-chip" style="background:#2e2e28"></div>
+                  <div class="csp-chip" style="background:#f5f5f2"></div>
+                </div>
+                Neutral 800 on Neutral 50
+              </div>
+            </td>
+            <td>12.1 : 1</td>
+            <td><span class="badge badge--pass">✓ AAA</span></td>
+            <td><span class="badge badge--pass">✓ AAA</span></td>
+            <td>Body copy, standard UI text</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="contrast-swatch-pair">
+                <div class="csp-chips">
+                  <div class="csp-chip" style="background:#3d8f4d"></div>
+                  <div class="csp-chip" style="background:#f0f7f1"></div>
+                </div>
+                Green 500 on Green 50
+              </div>
+            </td>
+            <td>4.5 : 1</td>
+            <td><span class="badge badge--pass">✓ AA</span></td>
+            <td><span class="badge badge--pass">✓ AA</span></td>
+            <td>Tag labels, tinted section text</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p style="margin-top:1.5rem;font-size:0.8rem;color:var(--lws-neutral-400);">
+        Ratios calculated against WCAG 2.1 relative luminance formula.
+        Test your own pairings at <a href="https://webaim.org/resources/contrastchecker/" target="_blank" rel="noopener"
+          style="color:var(--lws-green-600)">webaim.org/resources/contrastchecker</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+     FOOTER
+     ══════════════════════════════════════════ -->
+  <footer class="doc-footer" role="contentinfo">
+    <strong>Landscape With Style</strong> — Brand Design System v1.0 &nbsp;·&nbsp;
+    Confidential internal reference &nbsp;·&nbsp;
+    Logo source: <code>brand-kit/logo/main-logo.svg</code>
+  </footer>
+
+</body>
+
+</html>

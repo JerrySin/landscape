@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Homepage Design Options — Landscape With Style</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Base Design Tokens */
+    :root {
+      /* Primary: Forest Green */
+      --lws-green-950: #0d1a10;
+      --lws-green-900: #1a3320;
+      --lws-green-800: #254d2f;
+      --lws-green-700: #2e6639;
+      --lws-green-500: #3d8f4d; /* Primary */
+      --lws-green-300: #84c48c;
+      --lws-green-50:  #f0f7f1;
+
+      /* Secondary: Terracotta */
+      --lws-terra-900: #3d1a0d;
+      --lws-terra-600: #9e4f2a;
+      --lws-terra-500: #b86239; /* Action */
+      --lws-terra-300: #d99a78;
+      --lws-terra-50:  #faf2ed;
+
+      /* Neutrals */
+      --lws-neutral-900: #1c1c18;
+      --lws-neutral-800: #2e2e28;
+      --lws-neutral-600: #5e5e54;
+      --lws-neutral-200: #d0d0c9;
+      --lws-surface: #faf9f7;
+      
+      /* Typography */
+      --font-display-serif: 'Cormorant Garamond', serif;
+      --font-display-sans: 'Outfit', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-body); background: #e0e0e0; display: flex; flex-direction: column; align-items: center; padding: 2rem; color: var(--lws-neutral-900); }
+    
+    .presentation-header {
+      width: 100%; max-width: 1400px; margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center;
+    }
+    .presentation-header h1 { font-family: var(--font-display-sans); font-size: 1.5rem; }
+    .toggle-nav button { padding: 0.5rem 1rem; margin-left: 0.5rem; cursor: pointer; border-radius: 4px; border: 1px solid var(--lws-green-900); background: white; font-family: var(--font-body); font-weight: 500; }
+    .toggle-nav button.active { background: var(--lws-green-900); color: white; }
+
+    /* Mockup Container */
+    .browser-frame {
+      width: 100%; max-width: 1200px; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.15); transition: opacity 0.3s;
+    }
+    .browser-top { height: 32px; background: #eaebd8; display: flex; align-items: center; padding: 0 1rem; gap: 6px; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; background: #ccc; }
+    .dot:nth-child(1) { background: #ff5f56; }
+    .dot:nth-child(2) { background: #ffbd2e; }
+    .dot:nth-child(3) { background: #27c93f; }
+
+    .mockup-content { display: none; width: 100%; background: var(--lws-surface); }
+    .mockup-content.active { display: block; }
+
+    /* ====================================
+       OPTION A: Classic & Trustworthy 
+       ==================================== */
+    .opt-a {
+      --hero-bg: var(--lws-green-950);
+      --heading-font: var(--font-display-serif);
+      --border-rad: 0px;
+      --btn-primary: var(--lws-green-600);
+      --btn-secondary: transparent;
+    }
+    .opt-a .nav-bar { display: flex; justify-content: space-between; padding: 1.5rem 4rem; background: white; border-bottom: 1px solid var(--lws-neutral-200); align-items: center;}
+    .opt-a .nav-links { display: flex; gap: 2rem; font-size: 0.9rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+    .opt-a .hero { background: var(--hero-bg); color: white; padding: 8rem 4rem; text-align: center; }
+    .opt-a .hero h1 { font-family: var(--heading-font); font-size: 4.5rem; font-weight: 400; margin-bottom: 1.5rem; line-height: 1.1; }
+    .opt-a .hero p { font-size: 1.25rem; max-width: 600px; margin: 0 auto 3rem auto; color: var(--lws-neutral-200); font-weight: 300;}
+    .opt-a .btn { padding: 1rem 2.5rem; background: var(--btn-primary); color: white; text-decoration: none; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.85rem; font-weight: 600; border-radius: var(--border-rad); transition: 0.2s; border: 1px solid var(--btn-primary); cursor: pointer;}
+    .opt-a .btn:hover { background: white; color: var(--lws-green-900); }
+    
+    .opt-a .services { padding: 6rem 4rem; text-align: center; }
+    .opt-a .section-title { font-family: var(--heading-font); font-size: 3rem; font-weight: 400; color: var(--lws-green-900); margin-bottom: 3rem; }
+    .opt-a .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .opt-a .card { background: white; border: 1px solid var(--lws-neutral-200); padding: 2rem; text-align: left;}
+    .opt-a .card-img { width: 100%; height: 200px; background: var(--lws-neutral-200); margin-bottom: 1.5rem; }
+    .opt-a .card h3 { font-family: var(--heading-font); font-size: 1.75rem; margin-bottom: 0.5rem; }
+    .opt-a .trust-bar { background: var(--lws-green-50); padding: 2rem; display: flex; justify-content: center; gap: 4rem; border-top: 1px solid var(--lws-green-200); border-bottom: 1px solid var(--lws-green-200); font-family: var(--font-display-serif); font-size: 1.25rem; font-style: italic; color: var(--lws-green-900);}
+
+    /* ====================================
+       OPTION B: Modern & Organic
+       ==================================== */
+    .opt-b {
+      --hero-bg: linear-gradient(135deg, var(--lws-green-900) 0%, var(--lws-green-700) 100%);
+      --heading-font: var(--font-display-sans);
+      --border-rad: 999px;
+      --btn-primary: var(--lws-terra-500);
+    }
+    .opt-b .nav-bar { display: flex; justify-content: space-between; padding: 1.25rem 4rem; background: var(--lws-surface); align-items: center;}
+    .opt-b .nav-links { display: flex; gap: 2rem; font-size: 0.95rem; font-weight: 500; }
+    .opt-b .hero { background: var(--hero-bg); color: white; padding: 7rem 4rem 10rem 4rem; border-bottom-left-radius: 60px; border-bottom-right-radius: 60px; position: relative;}
+    .opt-b .hero h1 { font-family: var(--heading-font); font-size: 4rem; font-weight: 700; max-width: 800px; margin-bottom: 1.5rem; line-height: 1.1; letter-spacing: -0.02em;}
+    .opt-b .hero p { font-size: 1.15rem; max-width: 550px; margin-bottom: 2.5rem; color: rgba(255,255,255,0.85); line-height: 1.6;}
+    .opt-b .btn { padding: 1rem 2.5rem; background: var(--btn-primary); color: white; text-decoration: none; font-size: 1rem; font-weight: 600; border-radius: var(--border-rad); transition: transform 0.2s, box-shadow 0.2s; border: none; cursor: pointer; display: inline-block; box-shadow: 0 8px 20px rgba(184, 98, 57, 0.3);}
+    .opt-b .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(184, 98, 57, 0.4); }
+    
+    .opt-b .trust-cards { display: flex; gap: 1.5rem; padding: 0 4rem; margin-top: -3rem; position: relative; z-index: 10; }
+    .opt-b .t-card { flex: 1; background: white; border-radius: 16px; padding: 1.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.08); display: flex; align-items: center; gap: 1rem;}
+    .opt-b .t-card b { font-family: var(--heading-font); color: var(--lws-green-900); font-size: 1.25rem;}
+    
+    .opt-b .services { padding: 6rem 4rem; background: var(--lws-surface); }
+    .opt-b .section-title { font-family: var(--heading-font); font-size: 2.75rem; font-weight: 700; color: var(--lws-neutral-900); margin-bottom: 3rem; letter-spacing: -0.02em; }
+    .opt-b .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .opt-b .card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.03); transition: transform 0.3s; }
+    .opt-b .card:hover { transform: translateY(-8px); }
+    .opt-b .card-img { width: 100%; height: 220px; background: var(--lws-green-100); }
+    .opt-b .card-body { padding: 2rem; }
+    .opt-b .card h3 { font-family: var(--heading-font); font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--lws-green-900); }
+    .opt-b .tag { background: var(--lws-terra-50); color: var(--lws-terra-700); font-size: 0.75rem; font-weight: 600; padding: 0.25rem 0.75rem; border-radius: 99px; text-transform: uppercase; letter-spacing: 0.05em; display: inline-block; margin-bottom: 1rem;}
+
+    /* Shared Logo Placeholder styling */
+    .logo-ph { font-family: var(--font-display-sans); font-weight: 800; font-size: 1.5rem; color: var(--lws-green-900); display: flex; align-items: center; gap: 0.5rem;}
+    .logo-ph span { color: var(--lws-terra-500); font-size: 2rem; line-height: 1;}
+  </style>
+</head>
+<body>
+
+  <div class="presentation-header">
+    <h1>Homepage Design Exploration</h1>
+    <div class="toggle-nav">
+      <button class="active" onclick="showOption('opt-a', this)">Option A: Classic & Trustworthy</button>
+      <button onclick="showOption('opt-b', this)">Option B: Modern & Organic</button>
+    </div>
+  </div>
+
+  <div class="browser-frame">
+    <div class="browser-top">
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+    
+    <!-- OPTION A -->
+    <div id="opt-a" class="mockup-content opt-a active">
+      <nav class="nav-bar">
+        <div class="logo-ph"><span>⬫</span> Landscape with Style</div>
+        <div class="nav-links">
+          <div>Services</div><div>Portfolio</div><div>About</div><div>FAQ</div>
+        </div>
+        <button class="btn">Get Estimate</button>
+      </nav>
+      
+      <header class="hero">
+        <h1>Your Backyard, Designed and Built.<br>From First Call to Final Stone.</h1>
+        <p>Premium interlock, garden design, and composite decks. Tested by Ottawa winters, built to last 30 years.</p>
+        <button class="btn">Book a Free Consultation</button>
+      </header>
+
+      <div class="trust-bar">
+        <div>★ 5.0 Google Reviews</div>
+        <div>✓ Fully Insured & WSIB Certified</div>
+        <div>📍 Serving Ottawa & Toronto</div>
+      </div>
+
+      <section class="services">
+        <h2 class="section-title">Our Capabilities</h2>
+        <div class="grid">
+          <div class="card">
+            <div class="card-img" style="background:#5e5e54;"></div>
+            <h3>Interlock & Patios</h3>
+            <p>Durable, elegant paving solutions for your outdoor living spaces.</p>
+          </div>
+          <div class="card">
+            <div class="card-img" style="background:#78786c;"></div>
+            <h3>Garden Design</h3>
+            <p>Lush, climate-resilient softscaping tailored to your property.</p>
+          </div>
+          <div class="card">
+            <div class="card-img" style="background:#45453d;"></div>
+            <h3>Composite Decks</h3>
+            <p>Maintenance-free decking that extends your living area outdoors.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- OPTION B -->
+    <div id="opt-b" class="mockup-content opt-b">
+      <nav class="nav-bar">
+        <div class="logo-ph"><span>⬫</span> Landscape with Style</div>
+        <div class="nav-links">
+          <div>Services</div><div>Portfolio</div><div>About</div><div>FAQ</div>
+        </div>
+        <button class="btn" style="padding: 0.75rem 1.75rem; font-size:0.9rem;">Get a Quote</button>
+      </nav>
+      
+      <header class="hero">
+        <h1>Your Backyard, Designed and Built.<br>From First Call to Final Stone.</h1>
+        <p>Premium interlock, garden design, and composite decks. Tested by Ottawa winters, built to last 30 years.</p>
+        <button class="btn">Book a Free Consultation</button>
+      </header>
+
+      <div class="trust-cards">
+        <div class="t-card">
+          <div style="font-size:2rem; color:var(--lws-terra-500)">★</div>
+          <div><b>5.0 Rating</b><br><span style="font-size:0.85rem; color:var(--lws-neutral-600)">Over 200 Google Reviews</span></div>
+        </div>
+        <div class="t-card">
+          <div style="font-size:2rem; color:var(--lws-terra-500)">✓</div>
+          <div><b>WSIB Insured</b><br><span style="font-size:0.85rem; color:var(--lws-neutral-600)">Fully covered & certified team</span></div>
+        </div>
+        <div class="t-card">
+          <div style="font-size:2rem; color:var(--lws-terra-500)">📍</div>
+          <div><b>Local Experts</b><br><span style="font-size:0.85rem; color:var(--lws-neutral-600)">Serving Ottawa & Toronto</span></div>
+        </div>
+      </div>
+
+      <section class="services">
+        <h2 class="section-title">Transform Your Space</h2>
+        <div class="grid">
+          <div class="card">
+            <div class="card-img" style="background:var(--lws-green-200);"></div>
+            <div class="card-body">
+              <div class="tag">Hardscape</div>
+              <h3>Interlock & Patios</h3>
+              <p style="color:var(--lws-neutral-600); margin-bottom:1rem;">Durable, elegant paving solutions for your outdoor living spaces.</p>
+              <a href="#" style="color:var(--lws-green-600); font-weight:600; text-decoration:none;">Learn More →</a>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img" style="background:var(--lws-terra-200);"></div>
+            <div class="card-body">
+              <div class="tag">Softscape</div>
+              <h3>Garden Design</h3>
+              <p style="color:var(--lws-neutral-600); margin-bottom:1rem;">Lush, climate-resilient softscaping tailored to your property.</p>
+              <a href="#" style="color:var(--lws-green-600); font-weight:600; text-decoration:none;">Learn More →</a>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img" style="background:var(--lws-neutral-200);"></div>
+            <div class="card-body">
+              <div class="tag">Structures</div>
+              <h3>Composite Decks</h3>
+              <p style="color:var(--lws-neutral-600); margin-bottom:1rem;">Maintenance-free decking that extends your living area outdoors.</p>
+              <a href="#" style="color:var(--lws-green-600); font-weight:600; text-decoration:none;">Learn More →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </div>
+
+  <script>
+    function showOption(optId, btn) {
+      document.querySelectorAll('.mockup-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.toggle-nav button').forEach(el => el.classList.remove('active'));
+      document.getElementById(optId).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
